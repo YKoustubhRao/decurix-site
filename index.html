@@ -15,7 +15,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Geist:wght@300..700&family=Geist+Mono:wght@400;500&family=Newsreader:opsz,wght@6..72,400;6..72,500&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="styles.css?v=4">
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
@@ -64,12 +64,16 @@
     </section>
 
     <!-- STRENGTHS -->
-    <section class="strengths" aria-label="Why Decurix">
+    <section class="strengths" aria-labelledby="strengths-title">
+      <div class="strengths-head">
+        <h2 id="strengths-title">Our team</h2>
+        <a class="link" href="#team">Meet the engineers <svg><use href="#arrow"/></svg></a>
+      </div>
       <ul class="strength-list" id="strengths">
         <li style="--c:var(--t1)"><b>IIT Bombay engineers</b><span>Computer Science and Engineering graduates, building production systems</span></li>
-        <li style="--c:var(--t3)"><b>Quant-grade infrastructure</b><span>Terabyte-scale data pipelines, built at a global quant fund</span></li>
-        <li style="--c:var(--t5)"><b>Startup architecture</b><span>Backends rebuilt at BitScale and Nandico Healthcare</span></li>
-        <li style="--c:var(--t6)"><b>Measurable results</b><span>75× faster APIs and 90% less server load at Nandico</span></li>
+        <li style="--c:var(--t3)"><b>Quant-grade systems</b><span>Terabyte-scale data pipelines, built at a global quant fund</span></li>
+        <li style="--c:var(--t5)"><b>Startup architecture</b><span>Backend architecture redesigned at fast-growing startups</span></li>
+        <li style="--c:var(--t6)"><b>Built for scale</b><span>Faster APIs, lighter servers and databases that hold up under load</span></li>
       </ul>
     </section>
 
@@ -292,6 +296,6 @@ worker("enrich", limiter(vendor.rps), async ({ rows }) =&gt; {
     <p>© <span id="year">2026</span> Decurix</p>
   </footer>
 
-  <script src="main.js" defer></script>
+  <script src="main.js?v=4" defer></script>
 </body>
 </html>
