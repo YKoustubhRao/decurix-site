@@ -15,7 +15,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Geist:wght@300..700&family=Geist+Mono:wght@400;500&family=Newsreader:opsz,wght@6..72,400;6..72,500&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=5">
+  <link rel="stylesheet" href="styles.css?v=8">
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
@@ -189,24 +189,24 @@ worker("enrich", limiter(vendor.rps), async ({ rows }) =&gt; {
             <div><dd data-count="100" data-suffix="+ h">100+ h</dd><dt>manual billing work saved monthly</dt></div>
           </dl>
           <div class="case-cols">
-            <div><h3>The problem</h3><p>Medical images are huge, and every upload and download flowed through the application servers. APIs and dashboards slowed as studies piled up, and billing across centres was run by hand.</p></div>
-            <div><h3>What we did</h3><ul><li>Moved scan uploads to S3 signed URLs with multipart transfer, CDN caching and serverless processing</li><li>Reworked indexes and data layout, and moved dashboard queries to Elasticsearch</li><li>Built the radiology information system from scratch, wired into the PACS</li><li>Automated billing end to end with Zoho Billing</li></ul></div>
+            <div><h3>The problem</h3><p>Medical scans are huge, and every one passed through the app servers. Dashboards slowed as data grew, and billing was done by hand.</p></div>
+            <div><h3>What we did</h3><ul><li>Sent large uploads straight to cloud storage, off the app servers</li><li>Reworked the data layer and search so dashboards load fast</li><li>Built the billing and appointments system from scratch</li><li>Automated billing across every centre</li></ul></div>
           </div>
         </article>
 
         <article class="case" role="tabpanel" id="case-bitscale" aria-labelledby="tab-bitscale" hidden>
-          <p class="case-what">AI-native spreadsheet for prospecting and enrichment, where an AI assistant runs search, enrichment and scoring as async jobs across grid cells.</p>
+          <p class="case-what">AI-native spreadsheet where an assistant runs research and enrichment jobs across thousands of rows.</p>
           <div class="case-cols">
-            <div><h3>The problem</h3><p>Every action becomes a job against thousands of cells. As usage grew, concurrent workers hitting the cell run-queue in MySQL caused recurring deadlocks, and status updates fought each other for write locks.</p></div>
-            <div><h3>What we did</h3><ul><li>Traced the deadlocks to batched multi-value IN queries issued by concurrent goroutines on the run-queue</li><li>Fixed them with a composite index matched to the query's tuple order, plus backoff and retry on transient lock errors</li><li>Moved run-status tracking from MySQL to DynamoDB, removing the write-lock contention</li><li>Added Redis caching for credits, rate limits and slot mappings to take load off the database</li></ul></div>
+            <div><h3>The problem</h3><p>As usage grew, thousands of jobs running at once started locking up the database, and runs stalled.</p></div>
+            <div><h3>What we did</h3><ul><li>Found and fixed the root cause of recurring database deadlocks</li><li>Moved high-traffic job tracking to a database built for it</li><li>Added a caching layer for the hottest reads</li><li>Made retries safe, so a busy moment never loses work</li></ul></div>
           </div>
         </article>
 
         <article class="case" role="tabpanel" id="case-whitetable" aria-labelledby="tab-whitetable" hidden>
-          <p class="case-what">AI hiring tool that takes a recruiter from a pile of resumes to a ranked shortlist.</p>
+          <p class="case-what">AI hiring tool that turns a pile of resumes into a ranked shortlist.</p>
           <div class="case-cols">
-            <div><h3>The problem</h3><p>Screening thousands of candidates at once pushed a fast-built backend past what it was designed for. Candidate data raised the bar on security, and the team needed to ship without fearing regressions.</p></div>
-            <div><h3>What we did</h3><ul><li>Rebuilt bulk resume parsing and scoring as a parallel, resumable pipeline</li><li>Set up CI, staging and safe migrations so deploys stopped being events</li><li>Locked down access to candidate data and moved secrets out of the codebase</li><li>Put evaluation tests around ranking so model changes can't quietly regress</li></ul></div>
+            <div><h3>The problem</h3><p>Screening thousands of candidates at once pushed a fast-built backend past its limits, and sensitive candidate data raised the bar on security.</p></div>
+            <div><h3>What we did</h3><ul><li>Rebuilt bulk screening as a fast, resumable pipeline</li><li>Set up CI and staging so deploys stopped being risky</li><li>Locked down access to candidate data</li><li>Added tests so model changes can't quietly break ranking</li></ul></div>
           </div>
         </article>
       </div>
@@ -221,6 +221,7 @@ worker("enrich", limiter(vendor.rps), async ({ rows }) =&gt; {
         <li><span class="when">Weeks 2–8</span><h3>Harden</h3><p>Small reviewed PRs in your repo, behind your feature flags. Your roadmap keeps shipping.</p></li>
         <li><span class="when">Final week</span><h3>Hand over</h3><p>Runbooks, dashboards and pairing sessions, so your team owns everything we touched.</p></li>
       </ol>
+      <h3 class="tiers-label">Ways to engage</h3>
       <div class="tiers">
         <div><h3>Teardown</h3><p>1 week, fixed price</p></div>
         <div><h3>Hardening sprint</h3><p>2–8 weeks, fixed scope</p></div>
@@ -231,28 +232,27 @@ worker("enrich", limiter(vendor.rps), async ({ rows }) =&gt; {
     <!-- TEAM -->
     <section class="team" id="team">
       <div class="team-head">
-        <h2>The people writing your code</h2>
-        <p>IIT Bombay Computer Science and Engineering, class of 2024. No account managers: the people on your first call do the work.</p>
+        <h2>Core Team</h2>
+        <p>No account managers. The people on your first call are the people who do the work.</p>
       </div>
       <div class="people">
         <article class="person">
           <div class="mono" aria-hidden="true">KR</div>
           <h3>Koustubh Rao</h3>
-          <p class="role">Data infrastructure, high-throughput systems</p>
-          <p>At QRT (Qube Research &amp; Technologies), the global quant fund, built the workflows and infrastructure behind terabyte-scale weather data: high-throughput, fault-tolerant pipelines that ingest, process and serve it to trading research around the clock, where a late or wrong number costs real money.</p>
-          <a class="link" href="https://www.linkedin.com/in/yermalkoustubhrao/" target="_blank" rel="noopener">LinkedIn <svg><use href="#arrow"/></svg></a>
+          <p class="role">Data infrastructure</p>
+          <p>Built terabyte-scale data pipelines at QRT, the global quant fund.</p>
         </article>
         <article class="person">
           <div class="mono" aria-hidden="true">AP</div>
           <h3>Ashutosh Pankaj</h3>
-          <p class="role">Backend architecture, databases, distributed systems</p>
-          <p>Founding engineer at BitScale, working on its AI-native spreadsheet: fixed recurring MySQL deadlocks in the job run-queue and moved run-status tracking to DynamoDB with Redis caching. Before that, founding engineer at Nandico Healthcare, scaling a medical-imaging platform to 75x faster APIs on a tenth of the server load.</p>
+          <p class="role">Backend architecture</p>
+          <p>Founding engineer at BitScale and Nandico Healthcare, redesigning backends and databases for scale.</p>
         </article>
         <article class="person">
           <div class="mono" aria-hidden="true">RP</div>
           <h3>Rudraksh Pakhare</h3>
-          <p class="role">Product engineering, architecture</p>
-          <p>Takes tangled full-stack codebases and gives them clean boundaries, typed APIs and the tests they need to keep moving fast.</p>
+          <p class="role">Product engineering</p>
+          <p>Turns tangled full-stack codebases into clean, typed and well-tested systems.</p>
         </article>
       </div>
     </section>
@@ -296,6 +296,6 @@ worker("enrich", limiter(vendor.rps), async ({ rows }) =&gt; {
     <p>© <span id="year">2026</span> Decurix</p>
   </footer>
 
-  <script src="main.js?v=5" defer></script>
+  <script src="main.js?v=8" defer></script>
 </body>
 </html>
