@@ -65,6 +65,7 @@
             <li>Trusted by teams at</li>
             <li class="client">Bitscale</li>
             <li class="client">Whitetable</li>
+            <li class="client">Nandico Healthcare</li>
           </ul>
         </div>
 
@@ -200,7 +201,7 @@ worker("enrich", limiter(vendor.rps), async ({ rows }) =&gt; {
       <div class="wrap">
         <div class="section-head">
           <h2>Selected work</h2>
-          <p>Two early-stage AI companies whose products took off faster than their foundations.</p>
+          <p>Fast-growing products in AI, recruiting and healthcare whose usage took off faster than their foundations.</p>
         </div>
 
         <article class="case">
@@ -247,6 +248,35 @@ worker("enrich", limiter(vendor.rps), async ({ rows }) =&gt; {
               </ul>
             </div>
           </div>
+        </article>
+
+        <article class="case">
+          <div class="case-id">
+            <h3 class="case-client">Nandico Healthcare</h3>
+            <p class="case-what">Cloud PACS platform that stores, moves and serves medical scans for radiology centres, with billing and appointments on top.</p>
+            <ul class="case-tags"><li>Scale</li><li>Optimize</li><li>Productionize</li></ul>
+          </div>
+          <div class="case-body">
+            <div class="case-col">
+              <h4>The problem</h4>
+              <p>Medical images are huge, and every upload and download was flowing through the application servers. APIs and dashboards slowed down as studies piled up, and billing across centres was run by hand.</p>
+            </div>
+            <div class="case-col">
+              <h4>What we did</h4>
+              <ul class="ticks">
+                <li>Moved scan uploads to S3 signed URLs with multipart transfer, CDN caching and serverless processing</li>
+                <li>Reworked indexes and data layout, and moved dashboard queries to Elasticsearch</li>
+                <li>Built the radiology information system from scratch: registrations, appointments, billing and WhatsApp and email updates, wired into the PACS</li>
+                <li>Automated billing end to end with Zoho Billing</li>
+              </ul>
+            </div>
+          </div>
+          <dl class="case-stats">
+            <div><dt>Server load</dt><dd>−90%</dd></div>
+            <div><dt>API latency</dt><dd>75× faster</dd></div>
+            <div><dt>Dashboard render time</dt><dd>−80%</dd></div>
+            <div><dt>Manual billing work saved</dt><dd>100+ hrs/mo</dd></div>
+          </dl>
         </article>
       </div>
     </section>
@@ -302,7 +332,7 @@ worker("enrich", limiter(vendor.rps), async ({ rows }) =&gt; {
             <div class="stamp" aria-hidden="true"><span>AP</span><small>IITB CSE ’24</small></div>
             <h3>Ashutosh Pankaj</h3>
             <p class="role">Distributed systems, reliability and full stack</p>
-            <p>Founding full-stack engineer at Nandico Healthcare, a cloud PACS platform for medical imaging. Cut server load by over 90% by moving large scan uploads to S3 signed URLs, multipart uploads and serverless processing, made key APIs 75x faster and dashboards 80% faster with indexing and Elasticsearch, and built the entire radiology billing system from scratch.</p>
+            <p>Founding engineer at Nandico Healthcare, scaling its cloud medical-imaging platform to 75x faster APIs on a tenth of the server load.</p>
             <p>At Oracle Cloud Infrastructure, works on Object Storage, Oracle's equivalent of S3: built sliding-window rate limiting that stops noisy neighbours under peak load, and a distributed health-monitoring system for high-availability database clusters across the fleet.</p>
             <a class="person-link" href="#contact">Get in touch</a>
           </article>

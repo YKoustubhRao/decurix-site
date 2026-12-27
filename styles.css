@@ -428,3 +428,18 @@ a { color: inherit; }
   .pane .ln { padding-left: 34px; padding-right: 12px; }
   .pane .ln::before { width: 24px; }
 }
+
+/* ---------- Case study numbers ---------- */
+.case-stats {
+  grid-column: 1 / -1; margin: 8px 0 0; padding-top: 28px; border-top: 1px solid var(--rule);
+  display: grid; grid-template-columns: repeat(4, 1fr); gap: 24px;
+}
+.case-stats div { display: flex; flex-direction: column-reverse; gap: 6px; }
+.case-stats dt { color: var(--muted); font-size: 14.5px; font-weight: 500; }
+.case-stats dd {
+  margin: 0; font: 760 clamp(26px, 2.8vw, 38px)/1.05 var(--display);
+  font-variation-settings: "wdth" 86; letter-spacing: -0.025em; color: var(--ink);
+}
+@media (max-width: 960px) { .case-stats { grid-template-columns: 1fr 1fr; } }
+
+.hero-proof li:first-child { flex-basis: 100%; }
