@@ -3,286 +3,134 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Decurix: tech consulting for startups that shipped fast</title>
+  <title>Decurix: tech consulting for products built fast</title>
   <meta name="description" content="Decurix is a tech consulting firm. Senior IIT Bombay engineers scale, harden and optimize startup products built fast with AI tools or small teams.">
-  <meta name="theme-color" content="#e8ebee">
+  <meta name="theme-color" content="#e8ebed">
   <link rel="canonical" href="https://decurix.computer/">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://decurix.computer/">
-  <meta property="og:title" content="Decurix: tech consulting for startups that shipped fast">
-  <meta property="og:description" content="Three IIT Bombay CSE engineers who scale, harden and optimize vibecoded and fast-built products.">
+  <meta property="og:title" content="Decurix: tech consulting for products built fast">
+  <meta property="og:description" content="We take products built fast and make them ready for real customers: faster, more reliable, secure and cheaper to run.">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,400..800&family=JetBrains+Mono:wght@400;500&family=Schibsted+Grotesk:ital,wght@0,400..700;1,400&display=swap" rel="stylesheet">
-  <script>try{var t=localStorage.getItem("decurix-theme");if(t)document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
+  <link href="https://fonts.googleapis.com/css2?family=Geist:wght@300..700&family=Geist+Mono:wght@400;500&family=Newsreader:opsz,wght@6..72,400;6..72,500&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
-
-  <header class="nav">
-    <div class="wrap nav-inner">
-      <a class="wordmark" href="#top" aria-label="Decurix, home">
-        <svg class="mark" viewBox="0 0 32 32" aria-hidden="true"><use href="#mark"/></svg>
-        Decurix
-        <span class="wordmark-tag">Tech consulting</span>
-      </a>
-      <nav class="nav-links" aria-label="Sections">
-        <a href="#services">Services</a>
-        <a href="#work">Work</a>
-        <a href="#process">How we work</a>
-        <a href="#team">Team</a>
-      </nav>
-      <div class="nav-actions">
-        <button class="theme" id="theme" type="button" aria-label="Toggle dark mode">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22"/></svg>
-        </button>
-        <a class="btn btn-ink" href="#contact">Book a free call</a>
-      </div>
-    </div>
-  </header>
 
   <svg width="0" height="0" style="position:absolute" aria-hidden="true">
     <symbol id="mark" viewBox="0 0 32 32">
       <rect x="3" y="3" width="26" height="26" rx="7" fill="none" stroke="currentColor" stroke-width="2.4"/>
       <path d="M9 21c3.5 0 3.5-10 7-10s3.5 10 7 10" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/>
     </symbol>
+    <symbol id="arrow" viewBox="0 0 16 16"><path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></symbol>
   </svg>
 
-  <main id="main">
-    <!-- HERO -->
-    <section class="hero" id="top">
-      <div class="wrap hero-grid">
-        <div class="hero-copy">
-          <p class="kicker"><span class="temper-dot" aria-hidden="true"></span>Engineering as a service, from IIT Bombay CSE grads</p>
-          <h1>Tech consulting for startups that shipped fast.</h1>
-          <p class="lede">We're senior engineers from IIT Bombay who take products built in a hurry, with AI tools or a small team, and make them ready for real customers: faster, more reliable, secure and cheaper to run. No rewrite, fixed scope, working code every week.</p>
-          <div class="hero-cta">
-            <a class="btn btn-ink btn-lg" href="#contact">Book a free 30-minute call</a>
-            <a class="btn btn-line btn-lg" href="#services">See our services</a>
-          </div>
-          <ul class="hero-trust" aria-label="Why teams pick us">
-            <li>Senior engineers only</li>
-            <li>Results in week one</li>
-            <li>You own the code</li>
-          </ul>
-        </div>
+  <header class="nav" id="nav">
+    <div class="nav-inner">
+      <a class="brand" href="#top" aria-label="Decurix, home">
+        <svg class="mark" viewBox="0 0 32 32" aria-hidden="true"><use href="#mark"/></svg>
+        <span>Decurix</span>
+      </a>
+      <nav class="nav-links" aria-label="Sections">
+        <a href="#services">Services</a>
+        <a href="#work">Work</a>
+        <a href="#how">How we work</a>
+        <a href="#team">Team</a>
+        <a class="nav-cta" href="#contact">Book a call</a>
+      </nav>
+    </div>
+  </header>
 
-        <aside class="offer" aria-labelledby="offer-title">
-          <div class="offer-head">
-            <h2 id="offer-title">What you can hire us for</h2>
-            <a href="#services">All services</a>
+  <main id="main">
+    <!-- HERO: pinned while the line untangles -->
+    <section class="hero" id="top">
+      <div class="hero-pin">
+        <canvas class="hero-line" id="line" aria-hidden="true"></canvas>
+        <p class="hero-caption" id="heroCaption" aria-hidden="true"><span>Your product today</span><span>After Decurix</span></p>
+        <div class="hero-text">
+          <h1>Tech consulting for products built fast</h1>
+          <div class="hero-side">
+            <p>You shipped with AI tools or a small team. We make it scale, stay up, run cheaper and stay easy to change, without a rewrite.</p>
+            <div class="links">
+              <a class="link" href="#contact">Book a free call <svg><use href="#arrow"/></svg></a>
+              <a class="link" href="#services">Our services <svg><use href="#arrow"/></svg></a>
+            </div>
           </div>
-          <ul class="offer-list">
-            <li style="--c:var(--t1)"><a href="#svc-scale"><b>Scale</b><span>Fast with 10x the users and data</span></a></li>
-            <li style="--c:var(--t2)"><a href="#svc-productionize"><b>Productionize</b><span>CI/CD, staging, safe deploys</span></a></li>
-            <li style="--c:var(--t3)"><a href="#svc-optimize"><b>Optimize</b><span>Lower cloud and LLM bills</span></a></li>
-            <li style="--c:var(--t4)"><a href="#svc-modernize"><b>Modernize</b><span>Upgrade the stack without a rewrite</span></a></li>
-            <li style="--c:var(--t5)"><a href="#svc-robustify"><b>Robustify</b><span>Monitoring, retries, security</span></a></li>
-            <li style="--c:var(--t6)"><a href="#svc-mature"><b>Mature</b><span>Tests, docs, a codebase hires can work in</span></a></li>
-          </ul>
-          <div class="offer-proof">
-            <p class="offer-proof-label">Recent result, Nandico Healthcare</p>
-            <dl>
-              <div><dd>75×</dd><dt>faster APIs</dt></div>
-              <div><dd>−90%</dd><dt>server load</dt></div>
-              <div><dd>−80%</dd><dt>dashboard load time</dt></div>
-            </dl>
-          </div>
-        </aside>
+        </div>
+        <div class="scroll-hint" id="scrollHint" aria-hidden="true">Scroll</div>
       </div>
     </section>
 
     <!-- CLIENTS -->
     <section class="clients" aria-label="Clients">
-      <div class="wrap clients-inner">
-        <p>Engineering partner to</p>
-        <ul>
-          <li>Bitscale</li>
-          <li>Whitetable</li>
-          <li>Nandico Healthcare</li>
-        </ul>
-      </div>
+      <p>Engineering partner to</p>
+      <ul>
+        <li>Bitscale</li>
+        <li>Whitetable</li>
+        <li>Nandico Healthcare</li>
+      </ul>
+    </section>
+
+    <!-- INTRO STATEMENT -->
+    <section class="statement">
+      <p class="statement-text" id="statement">We're three engineers from IIT Bombay. Startups hire us when the product that got them their first customers starts to buckle under the next thousand: slow pages, surprise outages, runaway cloud bills and code nobody wants to touch. We fix it in place, in weeks.</p>
     </section>
 
     <!-- SERVICES -->
-    <section class="section services" id="services">
-      <div class="wrap">
-        <div class="section-head">
-          <h2>Services</h2>
-          <p>Six things we do, usually two or three at once. We start with whatever is costing you customers or money right now.</p>
-        </div>
-        <div class="temper-scale" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span></div>
-        <div class="services-grid">
-          <article class="svc" id="svc-scale" style="--c:var(--t1)">
-            <h3>Scale</h3>
-            <p>Make it fast with ten times the users and a hundred times the rows.</p>
-            <ul><li>Query plans, indexes and N+1 hunts</li><li>Queues and background workers for slow jobs</li><li>Caching that invalidates correctly</li><li>Load tests against your real traffic shape</li></ul>
-          </article>
-          <article class="svc" id="svc-productionize" style="--c:var(--t2)">
-            <h3>Productionize</h3>
-            <p>Get from "works on my machine" to deploys nobody dreads.</p>
-            <ul><li>CI/CD with preview environments</li><li>Secrets out of code, into a vault</li><li>Infra as code, staging that matches prod</li><li>One-click rollbacks</li></ul>
-          </article>
-          <article class="svc" id="svc-optimize" style="--c:var(--t3)">
-            <h3>Optimize</h3>
-            <p>Spend less on cloud and models for the same, or better, product.</p>
-            <ul><li>Cloud bill teardown and right-sizing</li><li>LLM routing, caching and prompt trimming</li><li>Batching and streaming where it pays</li><li>Per-customer cost tracking</li></ul>
-          </article>
-          <article class="svc" id="svc-modernize" style="--c:var(--t4)">
-            <h3>Modernize</h3>
-            <p>Move off the dead-end stack in slices, while the product keeps shipping.</p>
-            <ul><li>Framework and runtime upgrades</li><li>Monolith seams, not microservice sprawl</li><li>Data migrations with zero downtime</li><li>Typed APIs end to end</li></ul>
-          </article>
-          <article class="svc" id="svc-robustify" style="--c:var(--t5)">
-            <h3>Robustify</h3>
-            <p>Fail loudly to you and gracefully to your users.</p>
-            <ul><li>Retries, timeouts and idempotency</li><li>Logs, traces and alerts that page the right person</li><li>Auth, rate limits and OWASP fixes</li><li>Backups you have actually restored</li></ul>
-          </article>
-          <article class="svc" id="svc-mature" style="--c:var(--t6)">
-            <h3>Mature</h3>
-            <p>Leave a codebase your next five hires can work in.</p>
-            <ul><li>Tests around the paths that make money</li><li>Module boundaries and naming that make sense</li><li>Runbooks and architecture docs</li><li>Hiring help and onboarding for your team</li></ul>
-          </article>
-        </div>
+    <section class="services" id="services">
+      <div class="services-head">
+        <h2>What you can hire us for</h2>
+        <p>Six kinds of work, usually two or three at once. We start with whatever is costing you customers or money right now.</p>
       </div>
+      <ul class="svc-list" id="svcList">
+        <li class="svc" style="--c:var(--t1)">
+          <button class="svc-row" aria-expanded="false"><span class="svc-name">Scale</span><span class="svc-line">Fast with ten times the users and data</span><span class="svc-plus" aria-hidden="true"></span></button>
+          <div class="svc-body"><ul><li>Query plans, indexes and N+1 hunts</li><li>Queues and background workers for slow jobs</li><li>Caching that invalidates correctly</li><li>Load tests against your real traffic</li></ul></div>
+        </li>
+        <li class="svc" style="--c:var(--t2)">
+          <button class="svc-row" aria-expanded="false"><span class="svc-name">Productionize</span><span class="svc-line">Deploys nobody dreads</span><span class="svc-plus" aria-hidden="true"></span></button>
+          <div class="svc-body"><ul><li>CI/CD with preview environments</li><li>Secrets out of code, into a vault</li><li>Infra as code, staging that matches prod</li><li>One-click rollbacks</li></ul></div>
+        </li>
+        <li class="svc" style="--c:var(--t3)">
+          <button class="svc-row" aria-expanded="false"><span class="svc-name">Optimize</span><span class="svc-line">Lower cloud and LLM bills</span><span class="svc-plus" aria-hidden="true"></span></button>
+          <div class="svc-body"><ul><li>Cloud bill teardown and right-sizing</li><li>LLM routing, caching and prompt trimming</li><li>Batching and streaming where it pays</li><li>Per-customer cost tracking</li></ul></div>
+        </li>
+        <li class="svc" style="--c:var(--t4)">
+          <button class="svc-row" aria-expanded="false"><span class="svc-name">Modernize</span><span class="svc-line">Off the dead-end stack, while you keep shipping</span><span class="svc-plus" aria-hidden="true"></span></button>
+          <div class="svc-body"><ul><li>Framework and runtime upgrades</li><li>Clean seams in the monolith, not microservice sprawl</li><li>Data migrations with zero downtime</li><li>Typed APIs end to end</li></ul></div>
+        </li>
+        <li class="svc" style="--c:var(--t5)">
+          <button class="svc-row" aria-expanded="false"><span class="svc-name">Robustify</span><span class="svc-line">Fail loudly to you, gracefully to users</span><span class="svc-plus" aria-hidden="true"></span></button>
+          <div class="svc-body"><ul><li>Retries, timeouts and idempotency</li><li>Logs, traces and alerts that page the right person</li><li>Auth, rate limits and OWASP fixes</li><li>Backups you have actually restored</li></ul></div>
+        </li>
+        <li class="svc" style="--c:var(--t6)">
+          <button class="svc-row" aria-expanded="false"><span class="svc-name">Mature</span><span class="svc-line">A codebase your next hires can work in</span><span class="svc-plus" aria-hidden="true"></span></button>
+          <div class="svc-body"><ul><li>Tests around the paths that make money</li><li>Module boundaries and naming that make sense</li><li>Runbooks and architecture docs</li><li>Hiring help and onboarding for your team</li></ul></div>
+        </li>
+      </ul>
     </section>
 
-    <!-- WORK -->
-    <section class="section work" id="work">
-      <div class="wrap">
-        <div class="section-head">
-          <h2>Proof of work</h2>
-          <p>Fast-growing products in AI, recruiting and healthcare whose usage took off faster than their foundations.</p>
+    <!-- CODE STORY: pinned, scroll drives the before/after -->
+    <section class="story" id="story">
+      <div class="story-pin">
+        <div class="story-copy">
+          <h2>What changes in your code</h2>
+          <p class="story-sub">One typical endpoint, before and after a week with us. Keep scrolling.</p>
+          <ol class="story-steps" id="steps">
+            <li><b>Sequential calls</b> become a queued, rate-limited worker, so big batches stop timing out.</li>
+            <li><b>The live secret</b> leaves the repo and loads from the environment.</li>
+            <li><b>String-built SQL</b> becomes a typed, parameterised query. No more injection.</li>
+            <li><b>No retries</b> becomes idempotent jobs with backoff, so one vendor hiccup loses nothing.</li>
+          </ol>
         </div>
-
-        <article class="case">
-          <div class="case-id">
-            <h3 class="case-client">Bitscale</h3>
-            <p class="case-what">AI platform for go-to-market teams: lead enrichment, research and outbound playbooks run across huge spreadsheets.</p>
-            <ul class="case-tags"><li>Scale</li><li>Robustify</li><li>Optimize</li></ul>
-          </div>
-          <div class="case-body">
-            <div class="case-col">
-              <h4>The problem</h4>
-              <p>Every row in a customer's table fans out into scraping, third-party data vendors and LLM calls. As workspaces grew to tens of thousands of rows, long runs stalled, vendor rate limits dropped work silently, and model spend was hard to attribute to a customer.</p>
-            </div>
-            <div class="case-col">
-              <h4>What we did</h4>
-              <ul class="ticks">
-                <li>Moved enrichment runs onto durable queues with per-vendor rate limiting and retries</li>
-                <li>Made every step idempotent so partial runs resume instead of restarting</li>
-                <li>Added tracing and per-workspace cost metering across vendors and models</li>
-                <li>Cut redundant model calls with caching and smaller models where quality held</li>
-              </ul>
-            </div>
-          </div>
-        </article>
-
-        <article class="case">
-          <div class="case-id">
-            <h3 class="case-client">Whitetable</h3>
-            <p class="case-what">AI hiring tool that takes a recruiter from a pile of resumes to a ranked shortlist, inside a sheet-like workspace.</p>
-            <ul class="case-tags"><li>Productionize</li><li>Mature</li><li>Robustify</li></ul>
-          </div>
-          <div class="case-body">
-            <div class="case-col">
-              <h4>The problem</h4>
-              <p>The product won early customers on speed, but screening thousands of candidates at once pushed a fast-built backend past what it was designed for. Candidate data raised the bar on security, and the team needed to ship features without fearing regressions.</p>
-            </div>
-            <div class="case-col">
-              <h4>What we did</h4>
-              <ul class="ticks">
-                <li>Rebuilt bulk resume parsing and scoring as a parallel, resumable pipeline</li>
-                <li>Set up CI, staging and safe migrations so deploys stopped being events</li>
-                <li>Locked down access to candidate data and moved secrets out of the codebase</li>
-                <li>Put evaluation tests around ranking so model changes can't quietly regress</li>
-              </ul>
-            </div>
-          </div>
-        </article>
-
-        <article class="case">
-          <div class="case-id">
-            <h3 class="case-client">Nandico Healthcare</h3>
-            <p class="case-what">Cloud PACS platform that stores, moves and serves medical scans for radiology centres, with billing and appointments on top.</p>
-            <ul class="case-tags"><li>Scale</li><li>Optimize</li><li>Productionize</li></ul>
-          </div>
-          <div class="case-body">
-            <div class="case-col">
-              <h4>The problem</h4>
-              <p>Medical images are huge, and every upload and download was flowing through the application servers. APIs and dashboards slowed down as studies piled up, and billing across centres was run by hand.</p>
-            </div>
-            <div class="case-col">
-              <h4>What we did</h4>
-              <ul class="ticks">
-                <li>Moved scan uploads to S3 signed URLs with multipart transfer, CDN caching and serverless processing</li>
-                <li>Reworked indexes and data layout, and moved dashboard queries to Elasticsearch</li>
-                <li>Built the radiology information system from scratch: registrations, appointments, billing and WhatsApp and email updates, wired into the PACS</li>
-                <li>Automated billing end to end with Zoho Billing</li>
-              </ul>
-            </div>
-          </div>
-          <dl class="case-stats">
-            <div><dt>Server load</dt><dd>−90%</dd></div>
-            <div><dt>API latency</dt><dd>75× faster</dd></div>
-            <div><dt>Dashboard render time</dt><dd>−80%</dd></div>
-            <div><dt>Manual billing work saved</dt><dd>100+ hrs/mo</dd></div>
-          </dl>
-        </article>
-      </div>
-    </section>
-
-    <!-- PROCESS -->
-    <section class="section process" id="process">
-      <div class="wrap">
-        <div class="section-head">
-          <h2>How an engagement runs</h2>
-          <p>Fixed scope up front, working code every week, and a team that can carry on without us at the end.</p>
-        </div>
-        <ol class="steps">
-          <li>
-            <span class="step-when">Days 1–5</span>
-            <h3>Teardown</h3>
-            <p>We read the code, the infra and the bills, and sit with whoever built it. You get a written report ranking every risk by what it costs you.</p>
-          </li>
-          <li>
-            <span class="step-when">Day 5</span>
-            <h3>Plan</h3>
-            <p>A fixed-price plan in weekly milestones. You choose what to fix now, what to fix later and what to leave alone.</p>
-          </li>
-          <li>
-            <span class="step-when">Weeks 2–8</span>
-            <h3>Harden</h3>
-            <p>We work in your repo, behind your feature flags, in small reviewed PRs. Your roadmap keeps shipping alongside us.</p>
-          </li>
-          <li>
-            <span class="step-when">Final week</span>
-            <h3>Hand over</h3>
-            <p>Runbooks, dashboards, architecture notes and pairing sessions, so your team owns everything we touched.</p>
-          </li>
-        </ol>
-      </div>
-    </section>
-
-    <!-- DIFFERENCE -->
-    <section class="section difference" id="difference">
-      <div class="wrap diff-grid">
-        <div class="diff-copy">
-          <h2>What actually changes in your code</h2>
-          <p>Vibecoded and rushed code fails in predictable ways: sequential calls that time out, secrets in the repo, queries open to injection, no retries when a vendor hiccups.</p>
-          <p>Here's a typical endpoint before and after a week with us. Drag the line to compare.</p>
-          <a class="btn btn-line" href="#contact">Get a teardown of your code</a>
-        </div>
-        <figure class="anneal" aria-labelledby="anneal-cap">
-          <div class="anneal-bar">
-            <span class="file">app/api/enrich/route.ts</span>
-            <span class="anneal-state" id="annealState" aria-live="polite">Drag to compare</span>
-          </div>
-          <div class="anneal-stage" id="stage">
-            <div class="pane pane-before" aria-label="Before: prototype code">
-<pre><code data-lang="ts">export async function POST(req) {
+        <figure class="code">
+          <div class="code-bar"><span>app/api/enrich/route.ts</span><span id="codeState">Prototype</span></div>
+          <div class="code-stage" id="stage">
+            <div class="pane pane-before">
+<pre><code>export async function POST(req) {
   const { rows } = await req.json()
   const out = []
   for (const r of rows) {
@@ -295,15 +143,9 @@
   }
   return Response.json(out)
 }</code></pre>
-              <ol class="flaws" aria-label="Problems in this code">
-                <li data-lines="4"><b>Sequential calls.</b> Big batches time out.</li>
-                <li data-lines="6"><b>Live secret</b> committed to the repo.</li>
-                <li data-lines="8-9"><b>SQL injection</b> through untrusted JSON.</li>
-                <li data-lines="5"><b>No retries.</b> One 429 loses the batch.</li>
-              </ol>
             </div>
-            <div class="pane pane-after" id="after" aria-label="After: production code">
-<pre><code data-lang="ts">export async function POST(req: Request) {
+            <div class="pane pane-after">
+<pre><code>export async function POST(req: Request) {
   const { rows } = EnrichRequest.parse(await req.json())
   const job = await queue.add("enrich", { rows }, {
     jobId: idempotencyKey(req),
@@ -319,169 +161,141 @@ worker("enrich", limiter(vendor.rps), async ({ rows }) =&gt; {
     await db.update(leads).set({ data }).where(eq(leads.id, r.id))
   }
 })</code></pre>
-              <ol class="fixes" aria-label="What changed">
-                <li data-lines="2">Validated input</li>
-                <li data-lines="4-5">Idempotent, retried</li>
-                <li data-lines="7">Structured logs</li>
-                <li data-lines="11">Rate-limited worker</li>
-              </ol>
             </div>
-            <div class="handle" id="handle" aria-hidden="true"><span></span></div>
-            <input class="slider" id="slider" type="range" min="0" max="100" value="62" aria-label="Compare prototype and production code">
+            <div class="handle" aria-hidden="true"><span></span></div>
+            <input class="slider" id="slider" type="range" min="0" max="100" value="100" aria-label="Compare prototype and production code">
           </div>
-          <figcaption id="anneal-cap">Left: the prototype. Right: the same endpoint after hardening.</figcaption>
         </figure>
       </div>
     </section>
 
-    <!-- SYMPTOMS -->
-    <section class="section symptoms" id="symptoms">
-      <div class="wrap split">
-        <div class="split-head">
-          <h2>Is this you?</h2>
-          <p>Tick what sounds familiar and we'll suggest where to start. If none of it does, you probably don't need us yet.</p>
+    <!-- WORK -->
+    <section class="work" id="work">
+      <div class="work-head">
+        <h2>Proof of work</h2>
+        <p>Products in AI, recruiting and healthcare whose usage grew faster than their foundations.</p>
+      </div>
+      <div class="cases">
+        <div class="case-tabs" role="tablist" aria-label="Clients">
+          <button role="tab" id="tab-nandico" aria-controls="case-nandico" aria-selected="true">Nandico Healthcare</button>
+          <button role="tab" id="tab-bitscale" aria-controls="case-bitscale" aria-selected="false" tabindex="-1">Bitscale</button>
+          <button role="tab" id="tab-whitetable" aria-controls="case-whitetable" aria-selected="false" tabindex="-1">Whitetable</button>
         </div>
-        <div class="checklist-wrap">
-          <ul class="checklist" id="checklist">
-            <li><label><input type="checkbox" data-k="scale"><span>Pages crawl or time out once a customer has real data.</span></label></li>
-            <li><label><input type="checkbox" data-k="robust"><span>You find out about outages from customers on WhatsApp.</span></label></li>
-            <li><label><input type="checkbox" data-k="optimize"><span>The cloud or LLM bill grows faster than revenue.</span></label></li>
-            <li><label><input type="checkbox" data-k="mature"><span>Nobody wants to touch the file the AI wrote at 2am.</span></label></li>
-            <li><label><input type="checkbox" data-k="production"><span>Deploys happen from someone's laptop, and everyone holds their breath.</span></label></li>
-            <li><label><input type="checkbox" data-k="robust"><span>An enterprise prospect sent a security questionnaire and it hurt.</span></label></li>
-            <li><label><input type="checkbox" data-k="modernize"><span>The stack is stuck on a framework version from two majors ago.</span></label></li>
-            <li><label><input type="checkbox" data-k="mature"><span>Every new feature breaks two old ones and there are no tests to tell you.</span></label></li>
-          </ul>
-          <div class="verdict" id="verdict" aria-live="polite">
-            <p class="verdict-empty">Your suggested starting point shows up here.</p>
+
+        <article class="case" role="tabpanel" id="case-nandico" aria-labelledby="tab-nandico">
+          <p class="case-what">Cloud PACS platform that stores, moves and serves medical scans for radiology centres.</p>
+          <dl class="stats">
+            <div><dd data-count="75" data-suffix="×">75×</dd><dt>faster APIs</dt></div>
+            <div><dd data-count="90" data-prefix="−" data-suffix="%">−90%</dd><dt>server load</dt></div>
+            <div><dd data-count="80" data-prefix="−" data-suffix="%">−80%</dd><dt>dashboard load time</dt></div>
+            <div><dd data-count="100" data-suffix="+ h">100+ h</dd><dt>manual billing work saved monthly</dt></div>
+          </dl>
+          <div class="case-cols">
+            <div><h3>The problem</h3><p>Medical images are huge, and every upload and download flowed through the application servers. APIs and dashboards slowed as studies piled up, and billing across centres was run by hand.</p></div>
+            <div><h3>What we did</h3><ul><li>Moved scan uploads to S3 signed URLs with multipart transfer, CDN caching and serverless processing</li><li>Reworked indexes and data layout, and moved dashboard queries to Elasticsearch</li><li>Built the radiology information system from scratch, wired into the PACS</li><li>Automated billing end to end with Zoho Billing</li></ul></div>
           </div>
-        </div>
+        </article>
+
+        <article class="case" role="tabpanel" id="case-bitscale" aria-labelledby="tab-bitscale" hidden>
+          <p class="case-what">AI platform for go-to-market teams: lead enrichment, research and outbound playbooks run across huge spreadsheets.</p>
+          <div class="case-cols">
+            <div><h3>The problem</h3><p>Every row fans out into scraping, data vendors and LLM calls. As workspaces grew to tens of thousands of rows, long runs stalled, vendor rate limits dropped work silently, and model spend was hard to attribute to a customer.</p></div>
+            <div><h3>What we did</h3><ul><li>Moved enrichment runs onto durable queues with per-vendor rate limiting and retries</li><li>Made every step idempotent so partial runs resume instead of restarting</li><li>Added tracing and per-workspace cost metering across vendors and models</li><li>Cut redundant model calls with caching and smaller models where quality held</li></ul></div>
+          </div>
+        </article>
+
+        <article class="case" role="tabpanel" id="case-whitetable" aria-labelledby="tab-whitetable" hidden>
+          <p class="case-what">AI hiring tool that takes a recruiter from a pile of resumes to a ranked shortlist.</p>
+          <div class="case-cols">
+            <div><h3>The problem</h3><p>Screening thousands of candidates at once pushed a fast-built backend past what it was designed for. Candidate data raised the bar on security, and the team needed to ship without fearing regressions.</p></div>
+            <div><h3>What we did</h3><ul><li>Rebuilt bulk resume parsing and scoring as a parallel, resumable pipeline</li><li>Set up CI, staging and safe migrations so deploys stopped being events</li><li>Locked down access to candidate data and moved secrets out of the codebase</li><li>Put evaluation tests around ranking so model changes can't quietly regress</li></ul></div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- HOW WE WORK -->
+    <section class="how" id="how">
+      <h2>How we work</h2>
+      <ol class="steps">
+        <li><span class="when">Week 1</span><h3>Teardown</h3><p>We read the code, the infra and the bills, and give you a written report ranking every risk by what it costs you.</p></li>
+        <li><span class="when">End of week 1</span><h3>Plan</h3><p>A fixed-price plan in weekly milestones. You choose what to fix now, later or never.</p></li>
+        <li><span class="when">Weeks 2–8</span><h3>Harden</h3><p>Small reviewed PRs in your repo, behind your feature flags. Your roadmap keeps shipping.</p></li>
+        <li><span class="when">Final week</span><h3>Hand over</h3><p>Runbooks, dashboards and pairing sessions, so your team owns everything we touched.</p></li>
+      </ol>
+      <div class="tiers">
+        <div><h3>Teardown</h3><p>1 week, fixed price</p></div>
+        <div><h3>Hardening sprint</h3><p>2–8 weeks, fixed scope</p></div>
+        <div><h3>Fractional team</h3><p>Monthly retainer</p></div>
       </div>
     </section>
 
     <!-- TEAM -->
-    <section class="section team" id="team">
-      <div class="wrap">
-        <div class="section-head">
-          <h2>Three engineers, no account managers</h2>
-          <p>We met in the Computer Science and Engineering department at IIT Bombay and graduated together in 2024. Between us we've run terabyte-scale data pipelines at a quant fund, protected Oracle Cloud's object storage under peak load, scaled a medical-imaging platform and hardened production AI at fast-growing startups. The people on your first call are the people writing your code.</p>
-        </div>
-        <div class="people">
-          <article class="person">
-            <div class="stamp" aria-hidden="true"><span>KR</span><small>IITB CSE ’24</small></div>
-            <h3>Koustubh Rao</h3>
-            <p class="role">Data infrastructure and high-throughput systems</p>
-            <p>At QRT (Qube Research &amp; Technologies), the global quant fund, built the workflows and infrastructure behind terabyte-scale weather data: high-throughput, fault-tolerant pipelines that ingest, process and serve it to trading research around the clock, where a late or wrong number costs real money.</p>
-            <a class="person-link" href="https://www.linkedin.com/in/yermalkoustubhrao/" target="_blank" rel="noopener">LinkedIn</a>
-          </article>
-          <article class="person">
-            <div class="stamp" aria-hidden="true"><span>AP</span><small>IITB CSE ’24</small></div>
-            <h3>Ashutosh Pankaj</h3>
-            <p class="role">Distributed systems, reliability and full stack</p>
-            <p>Founding engineer at Nandico Healthcare, scaling its cloud medical-imaging platform to 75x faster APIs on a tenth of the server load.</p>
-            <p>At Oracle Cloud Infrastructure, works on Object Storage, Oracle's equivalent of S3: built sliding-window rate limiting that stops noisy neighbours under peak load, and a distributed health-monitoring system for high-availability database clusters across the fleet.</p>
-            <a class="person-link" href="#contact">Get in touch</a>
-          </article>
-          <article class="person">
-            <div class="stamp" aria-hidden="true"><span>RP</span><small>IITB CSE ’24</small></div>
-            <h3>Rudraksh Pakhare</h3>
-            <p class="role">Product engineering and architecture</p>
-            <p>Takes tangled full-stack codebases and gives them clean boundaries, typed APIs and the tests they need to keep moving fast.</p>
-            <a class="person-link" href="#contact">Get in touch</a>
-          </article>
-        </div>
+    <section class="team" id="team">
+      <div class="team-head">
+        <h2>The people writing your code</h2>
+        <p>IIT Bombay Computer Science and Engineering, class of 2024. No account managers: the people on your first call do the work.</p>
       </div>
-    </section>
-
-    <!-- ENGAGEMENTS -->
-    <section class="section engage" id="engage">
-      <div class="wrap">
-        <div class="section-head">
-          <h2>Ways to work with us</h2>
-        </div>
-        <div class="tiers">
-          <article class="tier">
-            <h3>Teardown</h3>
-            <p class="tier-len">1 week, fixed price</p>
-            <p>A full audit of code, infrastructure, security and spend, with a ranked fix list you can hand to anyone.</p>
-          </article>
-          <article class="tier tier-main">
-            <h3>Hardening sprint</h3>
-            <p class="tier-len">2 to 8 weeks, fixed scope</p>
-            <p>We fix what the teardown found, in your repo, with weekly demos. The engagement most teams pick.</p>
-          </article>
-          <article class="tier">
-            <h3>Fractional team</h3>
-            <p class="tier-len">Monthly retainer</p>
-            <p>Ongoing senior engineering for teams between hires: architecture, reviews, on-call cover and scaling work.</p>
-          </article>
-        </div>
+      <div class="people">
+        <article class="person">
+          <div class="mono" aria-hidden="true">KR</div>
+          <h3>Koustubh Rao</h3>
+          <p class="role">Data infrastructure, high-throughput systems</p>
+          <p>At QRT (Qube Research &amp; Technologies), the global quant fund, built the workflows and infrastructure behind terabyte-scale weather data: high-throughput, fault-tolerant pipelines that ingest, process and serve it to trading research around the clock, where a late or wrong number costs real money.</p>
+          <a class="link" href="https://www.linkedin.com/in/yermalkoustubhrao/" target="_blank" rel="noopener">LinkedIn <svg><use href="#arrow"/></svg></a>
+        </article>
+        <article class="person">
+          <div class="mono" aria-hidden="true">AP</div>
+          <h3>Ashutosh Pankaj</h3>
+          <p class="role">Distributed systems, reliability, full stack</p>
+          <p>Founding engineer at Nandico Healthcare, scaling its cloud medical-imaging platform to 75x faster APIs on a tenth of the server load. At Oracle Cloud Infrastructure, works on Object Storage, Oracle's equivalent of S3: built sliding-window rate limiting against noisy neighbours and a distributed health-monitoring system for high-availability database clusters.</p>
+        </article>
+        <article class="person">
+          <div class="mono" aria-hidden="true">RP</div>
+          <h3>Rudraksh Pakhare</h3>
+          <p class="role">Product engineering, architecture</p>
+          <p>Takes tangled full-stack codebases and gives them clean boundaries, typed APIs and the tests they need to keep moving fast.</p>
+        </article>
       </div>
     </section>
 
     <!-- FAQ -->
-    <section class="section faq" id="faq">
-      <div class="wrap split">
-        <div class="split-head">
-          <h2>Questions founders ask us</h2>
-        </div>
-        <div class="faq-list">
-          <details>
-            <summary>Will you make us rewrite everything?</summary>
-            <p>Almost never. Rewrites stall roadmaps and lose the edge cases your prototype already handles. We change the product in place, one reviewed PR at a time.</p>
-          </details>
-          <details>
-            <summary>Our code was mostly written by AI. Is that a problem?</summary>
-            <p>No, it's our speciality. AI-written code tends to fail in predictable ways: missing error handling, duplicated logic, secrets in source and queries that don't scale. We know where to look.</p>
-          </details>
-          <details>
-            <summary>What stacks do you work in?</summary>
-            <p>TypeScript and Next.js, Python, Go, Postgres, Supabase, Firebase, Redis, AWS, GCP and the usual LLM providers. If you're on something else, ask; good engineering transfers.</p>
-          </details>
-          <details>
-            <summary>Do you sign NDAs and work in our repo?</summary>
-            <p>Yes to both. We work in your GitHub, your cloud accounts and your Slack, and everything we write belongs to you.</p>
-          </details>
-          <details>
-            <summary>Which time zones do you cover?</summary>
-            <p>We're based in India and overlap comfortably with Europe and the US morning, and we work with founders in both.</p>
-          </details>
-        </div>
+    <section class="faq" id="faq">
+      <h2>Questions</h2>
+      <div class="faq-list">
+        <details><summary>Will you make us rewrite everything?</summary><p>Almost never. Rewrites stall roadmaps and lose the edge cases your product already handles. We change it in place, one reviewed PR at a time.</p></details>
+        <details><summary>Our code was mostly written by AI. Is that a problem?</summary><p>No, it's our speciality. AI-written code fails in predictable ways: missing error handling, duplicated logic, secrets in source and queries that don't scale. We know where to look.</p></details>
+        <details><summary>What stacks do you work in?</summary><p>TypeScript and Next.js, Python, Java, Go, Postgres, MySQL, Supabase, Firebase, Redis, Elasticsearch, AWS, GCP, OCI and the usual LLM providers.</p></details>
+        <details><summary>Do you sign NDAs and work in our repo?</summary><p>Yes to both. We work in your GitHub, your cloud and your Slack, and everything we write belongs to you.</p></details>
+        <details><summary>Which time zones do you cover?</summary><p>We're based in India and overlap comfortably with Europe and the US morning.</p></details>
       </div>
     </section>
 
     <!-- CONTACT -->
-    <section class="section contact" id="contact">
-      <div class="wrap contact-grid">
-        <div>
-          <h2>Book a free 30-minute call</h2>
-          <p>Talk to one of the engineers who would do the work. Bring the repo, the bill or the outage that worries you, and you'll leave with a straight answer on whether we can help and what it would take.</p>
-          <div class="direct">
-            <p>Prefer email? Write to us directly.</p>
-            <div class="direct-row">
-              <a class="direct-mail" href="mailto:reachout@decurix.computer">reachout@decurix.computer</a>
-              <button class="copy" type="button" id="copyMail" data-mail="reachout@decurix.computer">Copy</button>
-            </div>
-          </div>
+    <section class="contact" id="contact">
+      <h2>Is your product creaking?<br>Let's talk.</h2>
+      <div class="contact-grid">
+        <div class="contact-direct">
+          <p>A free 30-minute call with an engineer who would do the work. Bring the repo, the bill or the outage that worries you.</p>
+          <a class="mail" href="mailto:reachout@decurix.computer">reachout@decurix.computer</a>
+          <button class="copy" type="button" id="copyMail" data-mail="reachout@decurix.computer">Copy address</button>
         </div>
         <form class="form" id="form" novalidate>
           <label>Your name<input name="name" autocomplete="name" required data-label="name"></label>
           <label>Work email<input name="email" type="email" autocomplete="email" required data-label="work email"></label>
           <label class="full">Product URL<input name="url" type="url" placeholder="https://"></label>
-          <label class="full">What's going wrong?<textarea name="msg" rows="4" data-label="what's going wrong" placeholder="e.g. Dashboard takes 12s to load for our biggest customer, and our OpenAI bill doubled last month." required></textarea></label>
+          <label class="full">What's going wrong?<textarea name="msg" rows="3" required data-label="what's going wrong" placeholder="e.g. Dashboard takes 12s for our biggest customer, and the OpenAI bill doubled last month."></textarea></label>
           <p class="form-error full" id="formError" role="alert"></p>
-          <button class="btn btn-ink btn-lg full" type="submit">Request a call</button>
+          <button class="submit full" type="submit">Request a call <svg><use href="#arrow"/></svg></button>
         </form>
       </div>
     </section>
   </main>
 
   <footer class="footer">
-    <div class="wrap footer-inner">
-      <span class="wordmark small"><svg class="mark" viewBox="0 0 32 32" aria-hidden="true"><use href="#mark"/></svg>Decurix</span>
-      <p>Tech consulting for startups. Built in India, working with founders worldwide.</p>
-      <p>© <span id="year">2026</span> Decurix</p>
-    </div>
+    <span class="brand"><svg class="mark" viewBox="0 0 32 32" aria-hidden="true"><use href="#mark"/></svg><span>Decurix</span></span>
+    <p>Tech consulting for products built fast. Built in India, working worldwide.</p>
+    <p>© <span id="year">2026</span> Decurix</p>
   </footer>
 
   <script src="main.js" defer></script>
