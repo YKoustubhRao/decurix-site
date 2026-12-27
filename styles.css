@@ -111,13 +111,26 @@ section h2 { font-size: clamp(36px, 5vw, 76px); line-height: 1; letter-spacing: 
 .scroll-hint::after { content: ""; width: 1px; height: 14px; background: currentColor; animation: hint 1.6s ease-in-out infinite; transform-origin: top; }
 @keyframes hint { 0%, 100% { transform: scaleY(.3); } 50% { transform: scaleY(1); } }
 
-/* ============ Statement ============ */
-.statement { padding: clamp(96px, 16vh, 180px) var(--pad); border-top: 1px solid var(--rule); }
-.statement-text {
-  font-size: clamp(28px, 3.6vw, 54px); line-height: 1.12; letter-spacing: -0.035em; max-width: 22em;
+/* ============ Strengths ============ */
+.strengths { padding: clamp(64px, 11vh, 120px) var(--pad); border-top: 1px solid var(--rule); }
+.strength-list { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: 0; }
+.strength-list li {
+  padding: 26px 28px 4px 0; border-top: 1px solid var(--rule); position: relative;
+  opacity: 0; transform: translateY(14px); transition: opacity .6s ease, transform .6s cubic-bezier(.2,.7,.2,1);
 }
-.statement-text .w { opacity: .18; transition: opacity .35s; }
-.statement-text .w.on { opacity: 1; }
+.strength-list li + li { padding-left: 28px; border-left: 1px solid var(--rule); }
+.strength-list li::before {
+  content: ""; position: absolute; left: 0; top: -1px; height: 2px; width: 0; background: var(--c);
+  transition: width .9s cubic-bezier(.2,.7,.2,1) .2s;
+}
+.strength-list li + li::before { left: -1px; }
+.strength-list.in li { opacity: 1; transform: none; }
+.strength-list.in li::before { width: 100%; }
+.strength-list.in li:nth-child(2) { transition-delay: .08s; } .strength-list.in li:nth-child(2)::before { transition-delay: .28s; }
+.strength-list.in li:nth-child(3) { transition-delay: .16s; } .strength-list.in li:nth-child(3)::before { transition-delay: .36s; }
+.strength-list.in li:nth-child(4) { transition-delay: .24s; } .strength-list.in li:nth-child(4)::before { transition-delay: .44s; }
+.strength-list b { display: block; font-weight: 400; font-size: clamp(22px, 2.1vw, 30px); line-height: 1.1; letter-spacing: -0.035em; margin-bottom: 10px; }
+.strength-list span { display: block; font: 400 16px/1.45 var(--serif); color: var(--ink-2); max-width: 22em; }
 
 /* ============ Services (dark band) ============ */
 .services { background: var(--night); color: var(--night-ink); padding: clamp(80px, 12vh, 140px) var(--pad); }
@@ -315,6 +328,9 @@ section h2 { font-size: clamp(36px, 5vw, 76px); line-height: 1; letter-spacing: 
   .case-tabs button { border: 1px solid var(--rule); border-radius: 999px; padding: 8px 14px; font-size: 16px; letter-spacing: -0.01em; }
   .case-tabs button[aria-selected="true"] { padding-left: 14px; box-shadow: none; background: var(--ink); color: var(--paper); border-color: var(--ink); }
   .stats { grid-template-columns: 1fr 1fr; }
+  .strength-list { grid-template-columns: 1fr 1fr; row-gap: 28px; }
+  .strength-list li:nth-child(3) { padding-left: 0; border-left: 0; }
+  .strength-list li:nth-child(3)::before { left: 0; }
   .stats div:nth-child(3) { padding-left: 0; border-left: 0; }
   .steps { grid-template-columns: 1fr 1fr; row-gap: 40px; }
   .people { grid-template-columns: minmax(0, 1fr); }
@@ -329,6 +345,9 @@ section h2 { font-size: clamp(36px, 5vw, 76px); line-height: 1; letter-spacing: 
   .hero-side p { font-size: 17.5px; }
   .svc-body > ul { grid-template-columns: 1fr; }
   .case-cols { grid-template-columns: 1fr; }
+  .strength-list { grid-template-columns: 1fr; row-gap: 0; }
+  .strength-list li, .strength-list li + li { padding: 20px 0 18px; border-left: 0; }
+  .strength-list li::before, .strength-list li + li::before { left: 0; }
   .steps, .tiers { grid-template-columns: 1fr; }
   .tiers div + div { padding-left: 0; border-left: 0; border-top: 1px solid var(--rule); }
   .form { grid-template-columns: 1fr; }
@@ -337,7 +356,8 @@ section h2 { font-size: clamp(36px, 5vw, 76px); line-height: 1; letter-spacing: 
 @media (prefers-reduced-motion: reduce) {
   .hero { height: auto; }
   .hero-pin { position: relative; }
-  .statement-text .w { opacity: 1; }
+  .strength-list li { opacity: 1; transform: none; transition: none; }
+  .strength-list li::before { width: 100%; transition: none; }
   .scroll-hint { display: none; }
   .story { height: auto; }
   .story-pin { position: static; height: auto; }

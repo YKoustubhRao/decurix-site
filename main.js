@@ -162,17 +162,10 @@
     nav.classList.toggle("on-dark", darkBands.some((el) => { const r = el.getBoundingClientRect(); return r.top <= y && r.bottom >= y; }));
   }
 
-  /* ================= Statement: words light up as you read ================= */
-  const st = $("#statement");
-  st.innerHTML = st.textContent.trim().split(/\s+/).map((w) => `<span class="w">${w}</span>`).join(" ");
-  const words = $$(".w", st);
-  function statementState() {
-    if (reduce) return;
-    const r = st.getBoundingClientRect();
-    const f = clamp((innerHeight * 0.82 - r.top) / (r.height + innerHeight * 0.3));
-    const n = Math.round(f * words.length * 1.08);
-    words.forEach((w, i) => w.classList.toggle("on", i < n));
-  }
+  /* ================= Strengths: one staggered reveal ================= */
+  const strengths = $("#strengths");
+  if (reduce || !("IntersectionObserver" in window)) strengths.classList.add("in");
+  else new IntersectionObserver(([e], o) => { if (e.isIntersecting) { strengths.classList.add("in"); o.disconnect(); } }, { threshold: 0.35 }).observe(strengths);
 
   /* ================= Services accordion ================= */
   $$(".svc-row").forEach((btn) => {
@@ -273,7 +266,7 @@
   let ticking = false;
   function onScroll() {
     if (ticking) return; ticking = true;
-    requestAnimationFrame(() => { navState(); statementState(); storyState(); ticking = false; });
+    requestAnimationFrame(() => { navState(); storyState(); ticking = false; });
   }
   addEventListener("scroll", onScroll, { passive: true });
   addEventListener("resize", onScroll);
