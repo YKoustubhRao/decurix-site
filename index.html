@@ -3,13 +3,13 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Decurix: engineering for products that outgrew their prototype</title>
-  <meta name="description" content="Three IIT Bombay CSE engineers who take vibecoded and fast-built products and make them hold: scaled, hardened, observable and cheaper to run.">
+  <title>Decurix: tech consulting for startups that shipped fast</title>
+  <meta name="description" content="Decurix is a tech consulting firm. Senior IIT Bombay engineers scale, harden and optimize startup products built fast with AI tools or small teams.">
   <meta name="theme-color" content="#e8ebee">
   <link rel="canonical" href="https://decurix.computer/">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://decurix.computer/">
-  <meta property="og:title" content="Decurix: your prototype works, we make it hold">
+  <meta property="og:title" content="Decurix: tech consulting for startups that shipped fast">
   <meta property="og:description" content="Three IIT Bombay CSE engineers who scale, harden and optimize vibecoded and fast-built products.">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -26,18 +26,19 @@
       <a class="wordmark" href="#top" aria-label="Decurix, home">
         <svg class="mark" viewBox="0 0 32 32" aria-hidden="true"><use href="#mark"/></svg>
         Decurix
+        <span class="wordmark-tag">Tech consulting</span>
       </a>
       <nav class="nav-links" aria-label="Sections">
         <a href="#services">Services</a>
         <a href="#work">Work</a>
-        <a href="#process">Process</a>
+        <a href="#process">How we work</a>
         <a href="#team">Team</a>
       </nav>
       <div class="nav-actions">
         <button class="theme" id="theme" type="button" aria-label="Toggle dark mode">
           <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22"/></svg>
         </button>
-        <a class="btn btn-ink" href="#contact">Book a teardown</a>
+        <a class="btn btn-ink" href="#contact">Book a free call</a>
       </div>
     </div>
   </header>
@@ -54,102 +55,54 @@
     <section class="hero" id="top">
       <div class="wrap hero-grid">
         <div class="hero-copy">
-          <p class="kicker"><span class="temper-dot" aria-hidden="true"></span>Engineering consultancy from three IIT Bombay CSE grads</p>
-          <h1>Your prototype works.<br>We make it hold.</h1>
-          <p class="lede">You shipped fast with Cursor, Lovable, Bolt or a weekend of pure momentum. Now real customers are arriving. We take the product you already have and make it scale, stay up, run cheaper and stay easy to change, without a rewrite and without slowing your roadmap.</p>
+          <p class="kicker"><span class="temper-dot" aria-hidden="true"></span>Engineering as a service, from IIT Bombay CSE grads</p>
+          <h1>Tech consulting for startups that shipped fast.</h1>
+          <p class="lede">We're senior engineers from IIT Bombay who take products built in a hurry, with AI tools or a small team, and make them ready for real customers: faster, more reliable, secure and cheaper to run. No rewrite, fixed scope, working code every week.</p>
           <div class="hero-cta">
-            <a class="btn btn-ink btn-lg" href="#contact">Book a free teardown</a>
-            <a class="btn btn-line btn-lg" href="#work">See our work</a>
+            <a class="btn btn-ink btn-lg" href="#contact">Book a free 30-minute call</a>
+            <a class="btn btn-line btn-lg" href="#services">See our services</a>
           </div>
-          <ul class="hero-proof" aria-label="Clients">
-            <li>Trusted by teams at</li>
-            <li class="client">Bitscale</li>
-            <li class="client">Whitetable</li>
-            <li class="client">Nandico Healthcare</li>
+          <ul class="hero-trust" aria-label="Why teams pick us">
+            <li>Senior engineers only</li>
+            <li>Results in week one</li>
+            <li>You own the code</li>
           </ul>
         </div>
 
-        <figure class="anneal" aria-labelledby="anneal-cap">
-          <div class="anneal-bar">
-            <span class="file">app/api/enrich/route.ts</span>
-            <span class="anneal-state" id="annealState" aria-live="polite">Drag to compare</span>
+        <aside class="offer" aria-labelledby="offer-title">
+          <div class="offer-head">
+            <h2 id="offer-title">What you can hire us for</h2>
+            <a href="#services">All services</a>
           </div>
-          <div class="anneal-stage" id="stage">
-            <div class="pane pane-before" aria-label="Before: prototype code">
-<pre><code data-lang="ts">export async function POST(req) {
-  const { rows } = await req.json()
-  const out = []
-  for (const r of rows) {
-    const res = await fetch(
-      `https://api.vendor.io/v1?email=${r.email}&amp;key=sk_live_8f2c…`)
-    const data = await res.json()
-    await db.query(`UPDATE leads SET data='${
-      JSON.stringify(data)}' WHERE id=${r.id}`)
-    out.push(data)
-  }
-  return Response.json(out)
-}</code></pre>
-              <ol class="flaws" aria-label="Problems in this code">
-                <li data-lines="4"><b>Sequential calls.</b> Big batches time out.</li>
-                <li data-lines="6"><b>Live secret</b> committed to the repo.</li>
-                <li data-lines="8-9"><b>SQL injection</b> through untrusted JSON.</li>
-                <li data-lines="5"><b>No retries.</b> One 429 loses the batch.</li>
-              </ol>
-            </div>
-            <div class="pane pane-after" id="after" aria-label="After: production code">
-<pre><code data-lang="ts">export async function POST(req: Request) {
-  const { rows } = EnrichRequest.parse(await req.json())
-  const job = await queue.add("enrich", { rows }, {
-    jobId: idempotencyKey(req),
-    attempts: 5, backoff: { type: "exponential" },
-  })
-  log.info({ job: job.id, n: rows.length }, "enrich.queued")
-  return Response.json({ job: job.id }, { status: 202 })
-}
-
-worker("enrich", limiter(vendor.rps), async ({ rows }) =&gt; {
-  for (const r of rows) {
-    const data = await vendor.lookup(r.email) // key from env
-    await db.update(leads).set({ data }).where(eq(leads.id, r.id))
-  }
-})</code></pre>
-              <ol class="fixes" aria-label="What changed">
-                <li data-lines="2">Validated input</li>
-                <li data-lines="4-5">Idempotent, retried</li>
-                <li data-lines="7">Structured logs</li>
-                <li data-lines="11">Rate-limited worker</li>
-              </ol>
-            </div>
-            <div class="handle" id="handle" aria-hidden="true"><span></span></div>
-            <input class="slider" id="slider" type="range" min="0" max="100" value="62" aria-label="Compare prototype and production code">
+          <ul class="offer-list">
+            <li style="--c:var(--t1)"><a href="#svc-scale"><b>Scale</b><span>Fast with 10x the users and data</span></a></li>
+            <li style="--c:var(--t2)"><a href="#svc-productionize"><b>Productionize</b><span>CI/CD, staging, safe deploys</span></a></li>
+            <li style="--c:var(--t3)"><a href="#svc-optimize"><b>Optimize</b><span>Lower cloud and LLM bills</span></a></li>
+            <li style="--c:var(--t4)"><a href="#svc-modernize"><b>Modernize</b><span>Upgrade the stack without a rewrite</span></a></li>
+            <li style="--c:var(--t5)"><a href="#svc-robustify"><b>Robustify</b><span>Monitoring, retries, security</span></a></li>
+            <li style="--c:var(--t6)"><a href="#svc-mature"><b>Mature</b><span>Tests, docs, a codebase hires can work in</span></a></li>
+          </ul>
+          <div class="offer-proof">
+            <p class="offer-proof-label">Recent result, Nandico Healthcare</p>
+            <dl>
+              <div><dd>75×</dd><dt>faster APIs</dt></div>
+              <div><dd>−90%</dd><dt>server load</dt></div>
+              <div><dd>−80%</dd><dt>dashboard load time</dt></div>
+            </dl>
           </div>
-          <figcaption id="anneal-cap">The same endpoint, before and after a week with us. Drag the line to compare.</figcaption>
-        </figure>
+        </aside>
       </div>
     </section>
 
-    <!-- SYMPTOMS -->
-    <section class="section symptoms" id="symptoms">
-      <div class="wrap split">
-        <div class="split-head">
-          <h2>Signs your product has outgrown its prototype</h2>
-          <p>Tick what sounds familiar. We'll suggest where we'd start.</p>
-        </div>
-        <div class="checklist-wrap">
-          <ul class="checklist" id="checklist">
-            <li><label><input type="checkbox" data-k="scale"><span>Pages crawl or time out once a customer has real data.</span></label></li>
-            <li><label><input type="checkbox" data-k="robust"><span>You find out about outages from customers on WhatsApp.</span></label></li>
-            <li><label><input type="checkbox" data-k="optimize"><span>The cloud or LLM bill grows faster than revenue.</span></label></li>
-            <li><label><input type="checkbox" data-k="mature"><span>Nobody wants to touch the file the AI wrote at 2am.</span></label></li>
-            <li><label><input type="checkbox" data-k="production"><span>Deploys happen from someone's laptop, and everyone holds their breath.</span></label></li>
-            <li><label><input type="checkbox" data-k="robust"><span>An enterprise prospect sent a security questionnaire and it hurt.</span></label></li>
-            <li><label><input type="checkbox" data-k="modernize"><span>The stack is stuck on a framework version from two majors ago.</span></label></li>
-            <li><label><input type="checkbox" data-k="mature"><span>Every new feature breaks two old ones and there are no tests to tell you.</span></label></li>
-          </ul>
-          <div class="verdict" id="verdict" aria-live="polite">
-            <p class="verdict-empty">Nothing ticked yet. If none of these hurt, you probably don't need us. Yet.</p>
-          </div>
-        </div>
+    <!-- CLIENTS -->
+    <section class="clients" aria-label="Clients">
+      <div class="wrap clients-inner">
+        <p>Engineering partner to</p>
+        <ul>
+          <li>Bitscale</li>
+          <li>Whitetable</li>
+          <li>Nandico Healthcare</li>
+        </ul>
       </div>
     </section>
 
@@ -157,37 +110,37 @@ worker("enrich", limiter(vendor.rps), async ({ rows }) =&gt; {
     <section class="section services" id="services">
       <div class="wrap">
         <div class="section-head">
-          <h2>Six ways we temper a product</h2>
-          <p>Most engagements mix two or three. We pick the order by what's costing you customers or money right now.</p>
+          <h2>Services</h2>
+          <p>Six things we do, usually two or three at once. We start with whatever is costing you customers or money right now.</p>
         </div>
         <div class="temper-scale" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span></div>
         <div class="services-grid">
-          <article class="svc" style="--c:var(--t1)">
+          <article class="svc" id="svc-scale" style="--c:var(--t1)">
             <h3>Scale</h3>
             <p>Make it fast with ten times the users and a hundred times the rows.</p>
             <ul><li>Query plans, indexes and N+1 hunts</li><li>Queues and background workers for slow jobs</li><li>Caching that invalidates correctly</li><li>Load tests against your real traffic shape</li></ul>
           </article>
-          <article class="svc" style="--c:var(--t2)">
+          <article class="svc" id="svc-productionize" style="--c:var(--t2)">
             <h3>Productionize</h3>
             <p>Get from "works on my machine" to deploys nobody dreads.</p>
             <ul><li>CI/CD with preview environments</li><li>Secrets out of code, into a vault</li><li>Infra as code, staging that matches prod</li><li>One-click rollbacks</li></ul>
           </article>
-          <article class="svc" style="--c:var(--t3)">
+          <article class="svc" id="svc-optimize" style="--c:var(--t3)">
             <h3>Optimize</h3>
             <p>Spend less on cloud and models for the same, or better, product.</p>
             <ul><li>Cloud bill teardown and right-sizing</li><li>LLM routing, caching and prompt trimming</li><li>Batching and streaming where it pays</li><li>Per-customer cost tracking</li></ul>
           </article>
-          <article class="svc" style="--c:var(--t4)">
+          <article class="svc" id="svc-modernize" style="--c:var(--t4)">
             <h3>Modernize</h3>
             <p>Move off the dead-end stack in slices, while the product keeps shipping.</p>
             <ul><li>Framework and runtime upgrades</li><li>Monolith seams, not microservice sprawl</li><li>Data migrations with zero downtime</li><li>Typed APIs end to end</li></ul>
           </article>
-          <article class="svc" style="--c:var(--t5)">
+          <article class="svc" id="svc-robustify" style="--c:var(--t5)">
             <h3>Robustify</h3>
             <p>Fail loudly to you and gracefully to your users.</p>
             <ul><li>Retries, timeouts and idempotency</li><li>Logs, traces and alerts that page the right person</li><li>Auth, rate limits and OWASP fixes</li><li>Backups you have actually restored</li></ul>
           </article>
-          <article class="svc" style="--c:var(--t6)">
+          <article class="svc" id="svc-mature" style="--c:var(--t6)">
             <h3>Mature</h3>
             <p>Leave a codebase your next five hires can work in.</p>
             <ul><li>Tests around the paths that make money</li><li>Module boundaries and naming that make sense</li><li>Runbooks and architecture docs</li><li>Hiring help and onboarding for your team</li></ul>
@@ -200,7 +153,7 @@ worker("enrich", limiter(vendor.rps), async ({ rows }) =&gt; {
     <section class="section work" id="work">
       <div class="wrap">
         <div class="section-head">
-          <h2>Selected work</h2>
+          <h2>Proof of work</h2>
           <p>Fast-growing products in AI, recruiting and healthcare whose usage took off faster than their foundations.</p>
         </div>
 
@@ -313,6 +266,99 @@ worker("enrich", limiter(vendor.rps), async ({ rows }) =&gt; {
       </div>
     </section>
 
+    <!-- DIFFERENCE -->
+    <section class="section difference" id="difference">
+      <div class="wrap diff-grid">
+        <div class="diff-copy">
+          <h2>What actually changes in your code</h2>
+          <p>Vibecoded and rushed code fails in predictable ways: sequential calls that time out, secrets in the repo, queries open to injection, no retries when a vendor hiccups.</p>
+          <p>Here's a typical endpoint before and after a week with us. Drag the line to compare.</p>
+          <a class="btn btn-line" href="#contact">Get a teardown of your code</a>
+        </div>
+        <figure class="anneal" aria-labelledby="anneal-cap">
+          <div class="anneal-bar">
+            <span class="file">app/api/enrich/route.ts</span>
+            <span class="anneal-state" id="annealState" aria-live="polite">Drag to compare</span>
+          </div>
+          <div class="anneal-stage" id="stage">
+            <div class="pane pane-before" aria-label="Before: prototype code">
+<pre><code data-lang="ts">export async function POST(req) {
+  const { rows } = await req.json()
+  const out = []
+  for (const r of rows) {
+    const res = await fetch(
+      `https://api.vendor.io/v1?email=${r.email}&amp;key=sk_live_8f2c…`)
+    const data = await res.json()
+    await db.query(`UPDATE leads SET data='${
+      JSON.stringify(data)}' WHERE id=${r.id}`)
+    out.push(data)
+  }
+  return Response.json(out)
+}</code></pre>
+              <ol class="flaws" aria-label="Problems in this code">
+                <li data-lines="4"><b>Sequential calls.</b> Big batches time out.</li>
+                <li data-lines="6"><b>Live secret</b> committed to the repo.</li>
+                <li data-lines="8-9"><b>SQL injection</b> through untrusted JSON.</li>
+                <li data-lines="5"><b>No retries.</b> One 429 loses the batch.</li>
+              </ol>
+            </div>
+            <div class="pane pane-after" id="after" aria-label="After: production code">
+<pre><code data-lang="ts">export async function POST(req: Request) {
+  const { rows } = EnrichRequest.parse(await req.json())
+  const job = await queue.add("enrich", { rows }, {
+    jobId: idempotencyKey(req),
+    attempts: 5, backoff: { type: "exponential" },
+  })
+  log.info({ job: job.id, n: rows.length }, "enrich.queued")
+  return Response.json({ job: job.id }, { status: 202 })
+}
+
+worker("enrich", limiter(vendor.rps), async ({ rows }) =&gt; {
+  for (const r of rows) {
+    const data = await vendor.lookup(r.email) // key from env
+    await db.update(leads).set({ data }).where(eq(leads.id, r.id))
+  }
+})</code></pre>
+              <ol class="fixes" aria-label="What changed">
+                <li data-lines="2">Validated input</li>
+                <li data-lines="4-5">Idempotent, retried</li>
+                <li data-lines="7">Structured logs</li>
+                <li data-lines="11">Rate-limited worker</li>
+              </ol>
+            </div>
+            <div class="handle" id="handle" aria-hidden="true"><span></span></div>
+            <input class="slider" id="slider" type="range" min="0" max="100" value="62" aria-label="Compare prototype and production code">
+          </div>
+          <figcaption id="anneal-cap">Left: the prototype. Right: the same endpoint after hardening.</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- SYMPTOMS -->
+    <section class="section symptoms" id="symptoms">
+      <div class="wrap split">
+        <div class="split-head">
+          <h2>Is this you?</h2>
+          <p>Tick what sounds familiar and we'll suggest where to start. If none of it does, you probably don't need us yet.</p>
+        </div>
+        <div class="checklist-wrap">
+          <ul class="checklist" id="checklist">
+            <li><label><input type="checkbox" data-k="scale"><span>Pages crawl or time out once a customer has real data.</span></label></li>
+            <li><label><input type="checkbox" data-k="robust"><span>You find out about outages from customers on WhatsApp.</span></label></li>
+            <li><label><input type="checkbox" data-k="optimize"><span>The cloud or LLM bill grows faster than revenue.</span></label></li>
+            <li><label><input type="checkbox" data-k="mature"><span>Nobody wants to touch the file the AI wrote at 2am.</span></label></li>
+            <li><label><input type="checkbox" data-k="production"><span>Deploys happen from someone's laptop, and everyone holds their breath.</span></label></li>
+            <li><label><input type="checkbox" data-k="robust"><span>An enterprise prospect sent a security questionnaire and it hurt.</span></label></li>
+            <li><label><input type="checkbox" data-k="modernize"><span>The stack is stuck on a framework version from two majors ago.</span></label></li>
+            <li><label><input type="checkbox" data-k="mature"><span>Every new feature breaks two old ones and there are no tests to tell you.</span></label></li>
+          </ul>
+          <div class="verdict" id="verdict" aria-live="polite">
+            <p class="verdict-empty">Your suggested starting point shows up here.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
     <!-- TEAM -->
     <section class="section team" id="team">
       <div class="wrap">
@@ -408,8 +454,8 @@ worker("enrich", limiter(vendor.rps), async ({ rows }) =&gt; {
     <section class="section contact" id="contact">
       <div class="wrap contact-grid">
         <div>
-          <h2>Tell us what's creaking</h2>
-          <p>A 30-minute call with one of us, free. Bring the repo, the bill or the outage that worries you. You'll leave with a straight answer on whether we can help.</p>
+          <h2>Book a free 30-minute call</h2>
+          <p>Talk to one of the engineers who would do the work. Bring the repo, the bill or the outage that worries you, and you'll leave with a straight answer on whether we can help and what it would take.</p>
           <div class="direct">
             <p>Prefer email? Write to us directly.</p>
             <div class="direct-row">
@@ -421,10 +467,10 @@ worker("enrich", limiter(vendor.rps), async ({ rows }) =&gt; {
         <form class="form" id="form" novalidate>
           <label>Your name<input name="name" autocomplete="name" required data-label="name"></label>
           <label>Work email<input name="email" type="email" autocomplete="email" required data-label="work email"></label>
-          <label>Product URL<input name="url" type="url" placeholder="https://"></label>
+          <label class="full">Product URL<input name="url" type="url" placeholder="https://"></label>
           <label class="full">What's going wrong?<textarea name="msg" rows="4" data-label="what's going wrong" placeholder="e.g. Dashboard takes 12s to load for our biggest customer, and our OpenAI bill doubled last month." required></textarea></label>
           <p class="form-error full" id="formError" role="alert"></p>
-          <button class="btn btn-ink btn-lg full" type="submit">Request a teardown call</button>
+          <button class="btn btn-ink btn-lg full" type="submit">Request a call</button>
         </form>
       </div>
     </section>
@@ -433,7 +479,7 @@ worker("enrich", limiter(vendor.rps), async ({ rows }) =&gt; {
   <footer class="footer">
     <div class="wrap footer-inner">
       <span class="wordmark small"><svg class="mark" viewBox="0 0 32 32" aria-hidden="true"><use href="#mark"/></svg>Decurix</span>
-      <p>Engineering consultancy. Built in India, working with founders worldwide.</p>
+      <p>Tech consulting for startups. Built in India, working with founders worldwide.</p>
       <p>© <span id="year">2026</span> Decurix</p>
     </div>
   </footer>

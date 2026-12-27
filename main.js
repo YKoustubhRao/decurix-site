@@ -56,27 +56,31 @@
     state.textContent = v > 80 ? "Prototype: 4 problems" : v < 20 ? "Production: 4 fixes" : "Before and after";
   }
   slider.addEventListener("input", () => setSplit(+slider.value));
-  // one orchestrated moment: sweep from prototype to a split view on load
-  if (!reduce) {
-    let start = null;
-    const from = 100, to = 50, dur = 1600;
+  // one orchestrated moment: when the comparison first scrolls into view, sweep from prototype to a split view
+  const settle = 50;
+  if (!reduce && "IntersectionObserver" in window) {
+    const from = 100, dur = 1600;
     slider.value = from; setSplit(from);
     let touched = false;
     slider.addEventListener("pointerdown", () => (touched = true), { once: true });
-    setTimeout(() => {
+    slider.addEventListener("keydown", () => (touched = true), { once: true });
+    const io = new IntersectionObserver((entries) => {
+      if (!entries[0].isIntersecting) return;
+      io.disconnect();
+      let start = null;
       const step = (t) => {
         if (touched) return;
         start ??= t;
         const p = Math.min(1, (t - start) / dur);
-        const e = 1 - Math.pow(1 - p, 3);
-        const v = Math.round(from + (to - from) * e);
+        const v = Math.round(from + (settle - from) * (1 - Math.pow(1 - p, 3)));
         slider.value = v; setSplit(v);
         if (p < 1) requestAnimationFrame(step);
       };
-      requestAnimationFrame(step);
-    }, 700);
+      setTimeout(() => requestAnimationFrame(step), 300);
+    }, { threshold: 0.5 });
+    io.observe(stage);
   } else {
-    slider.value = 50; setSplit(50);
+    slider.value = settle; setSplit(settle);
   }
 
   /* ---------- Symptom checklist ---------- */
@@ -123,7 +127,7 @@
     err.textContent = "";
     const d = Object.fromEntries(new FormData(form));
     const body = `${d.msg}\n\nProduct: ${d.url || "(not given)"}\n\n${d.name}\n${d.email}`;
-    location.href = `mailto:${TO}?subject=${encodeURIComponent("Teardown call: " + (d.url || d.name))}&body=${encodeURIComponent(body)}`;
+    location.href = `mailto:${TO}?subject=${encodeURIComponent("Call request: " + (d.url || d.name))}&body=${encodeURIComponent(body)}`;
   });
 
   const copy = $("#copyMail");
