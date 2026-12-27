@@ -273,14 +273,13 @@
   onScroll();
 
   /* ================= Contact ================= */
-  // Submissions go to FormSubmit's AJAX endpoint, which emails them to our inbox.
-  // The very first submission triggers a one-time activation email to this address.
-  // FormSubmit alias for reachout@decurix.computer (keeps the raw address out of the endpoint)
+  // Submissions go to our own receiver on the droplet (repo: decurix-contact). It stores each message
+  // and replies at once, then emails it to reachout@decurix.computer in the background, with retries.
   const TO = "reachout@decurix.computer";
-  const ENDPOINT = "https://formsubmit.co/ajax/408229a4701cfcce927f67a295eee429";
+  const ENDPOINT = "https://contact.littlebinaries.com/contact";
   const form = $("#form"), err = $("#formError"), btn = $("#submitBtn"), done = $("#formDone");
   const fail = (why) => {
-    err.innerHTML = `${why} Email us directly at <a href="mailto:${TO}">${TO}</a> and we'll pick it up from there.`;
+    err.innerHTML = `${why} You can also email us at <a href="mailto:${TO}">${TO}</a>.`;
   };
   form.addEventListener("submit", async (e) => {
     e.preventDefault();
@@ -300,22 +299,16 @@
     err.textContent = "";
     btn.disabled = true; btn.querySelector("span").textContent = "Sending…";
     try {
+      const ctrl = new AbortController();
+      const timer = setTimeout(() => ctrl.abort(), 15000);
       const res = await fetch(ENDPOINT, {
         method: "POST",
         headers: { "Content-Type": "application/json", Accept: "application/json" },
-        body: JSON.stringify({
-          name: d.name.trim(),
-          email: d.email.trim(),
-          product: d.url.trim() || "(not given)",
-          message: d.msg.trim(),
-          _subject: `New call request from ${d.name.trim()}${d.url.trim() ? " (" + d.url.trim() + ")" : ""}`,
-          _template: "table",
-          _captcha: "false",
-          _honey: "",
-        }),
-      });
+        body: JSON.stringify({ name: d.name, email: d.email, product: d.url, message: d.msg, _honey: "" }),
+        signal: ctrl.signal,
+      }).finally(() => clearTimeout(timer));
       const out = await res.json().catch(() => ({}));
-      if (!res.ok || String(out.success) !== "true") throw new Error(out.message || res.statusText);
+      if (!res.ok || !out.ok) { fail(out.error || "That didn't go through."); return; }
       form.hidden = true; done.hidden = false;
       $("#formDoneText").textContent = `Thanks, ${d.name.trim().split(/\s+/)[0]}. We'll reply to ${d.email.trim()} within one working day.`;
       done.focus();
