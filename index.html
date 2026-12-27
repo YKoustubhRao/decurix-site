@@ -65,7 +65,7 @@
 
     <!-- INTRO STATEMENT -->
     <section class="statement">
-      <p class="statement-text" id="statement">Decurix is an engineering team with roots at IIT Bombay. We've built data infrastructure at a quant fund and storage systems at Oracle Cloud. Now we work on startup products that took off before anyone had time to engineer them properly.</p>
+      <p class="statement-text" id="statement">Decurix is an engineering team with roots at IIT Bombay. We've built terabyte-scale data infrastructure at a quant fund, and we redesign the backends of startups that outgrew their first version, like moving an AI platform's async job pipeline off a deadlocking MySQL and onto DynamoDB and Redis.</p>
     </section>
 
     <!-- SERVICES -->
@@ -186,10 +186,10 @@ worker("enrich", limiter(vendor.rps), async ({ rows }) =&gt; {
         </article>
 
         <article class="case" role="tabpanel" id="case-bitscale" aria-labelledby="tab-bitscale" hidden>
-          <p class="case-what">AI platform for go-to-market teams: lead enrichment, research and outbound playbooks run across huge spreadsheets.</p>
+          <p class="case-what">AI-native spreadsheet for prospecting and enrichment, where an AI assistant runs search, enrichment and scoring as async jobs across grid cells.</p>
           <div class="case-cols">
-            <div><h3>The problem</h3><p>Every row fans out into scraping, data vendors and LLM calls. As workspaces grew to tens of thousands of rows, long runs stalled, vendor rate limits dropped work silently, and model spend was hard to attribute to a customer.</p></div>
-            <div><h3>What we did</h3><ul><li>Moved enrichment runs onto durable queues with per-vendor rate limiting and retries</li><li>Made every step idempotent so partial runs resume instead of restarting</li><li>Added tracing and per-workspace cost metering across vendors and models</li><li>Cut redundant model calls with caching and smaller models where quality held</li></ul></div>
+            <div><h3>The problem</h3><p>Every action becomes a job against thousands of cells. As usage grew, concurrent workers hitting the cell run-queue in MySQL caused recurring deadlocks, and status updates fought each other for write locks.</p></div>
+            <div><h3>What we did</h3><ul><li>Traced the deadlocks to batched multi-value IN queries issued by concurrent goroutines on the run-queue</li><li>Fixed them with a composite index matched to the query's tuple order, plus backoff and retry on transient lock errors</li><li>Moved run-status tracking from MySQL to DynamoDB, removing the write-lock contention</li><li>Added Redis caching for credits, rate limits and slot mappings to take load off the database</li></ul></div>
           </div>
         </article>
 
@@ -236,8 +236,8 @@ worker("enrich", limiter(vendor.rps), async ({ rows }) =&gt; {
         <article class="person">
           <div class="mono" aria-hidden="true">AP</div>
           <h3>Ashutosh Pankaj</h3>
-          <p class="role">Distributed systems, reliability, full stack</p>
-          <p>Founding engineer at Nandico Healthcare, scaling its cloud medical-imaging platform to 75x faster APIs on a tenth of the server load. At Oracle Cloud Infrastructure, works on Object Storage, Oracle's equivalent of S3: built sliding-window rate limiting against noisy neighbours and a distributed health-monitoring system for high-availability database clusters.</p>
+          <p class="role">Backend architecture, databases, distributed systems</p>
+          <p>Founding engineer at BitScale, working on its AI-native spreadsheet: fixed recurring MySQL deadlocks in the job run-queue and moved run-status tracking to DynamoDB with Redis caching. Before that, founding engineer at Nandico Healthcare, scaling a medical-imaging platform to 75x faster APIs on a tenth of the server load.</p>
         </article>
         <article class="person">
           <div class="mono" aria-hidden="true">RP</div>
@@ -254,7 +254,7 @@ worker("enrich", limiter(vendor.rps), async ({ rows }) =&gt; {
       <div class="faq-list">
         <details><summary>Will you make us rewrite everything?</summary><p>Almost never. Rewrites stall roadmaps and lose the edge cases your product already handles. We change it in place, one reviewed PR at a time.</p></details>
         <details><summary>Our code was mostly written by AI. Is that a problem?</summary><p>No, it's our speciality. AI-written code fails in predictable ways: missing error handling, duplicated logic, secrets in source and queries that don't scale. We know where to look.</p></details>
-        <details><summary>What stacks do you work in?</summary><p>TypeScript and Next.js, Python, Java, Go, Postgres, MySQL, Supabase, Firebase, Redis, Elasticsearch, AWS, GCP, OCI and the usual LLM providers.</p></details>
+        <details><summary>What stacks do you work in?</summary><p>TypeScript and Next.js, Go, Python, Java, Postgres, MySQL, DynamoDB, Redis, Elasticsearch, Supabase, Firebase, AWS, GCP and the usual LLM providers.</p></details>
         <details><summary>Do you sign NDAs and work in our repo?</summary><p>Yes to both. We work in your GitHub, your cloud and your Slack, and everything we write belongs to you.</p></details>
         <details><summary>Which time zones do you cover?</summary><p>We're based in India and overlap comfortably with Europe and the US morning.</p></details>
       </div>
