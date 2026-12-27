@@ -305,6 +305,13 @@ section h2 { font-size: clamp(30px, 3.6vw, 54px); line-height: 1; letter-spacing
 .form [aria-invalid="true"] { border-bottom-color: #e0785a; }
 .form-error { color: #f0a088; font-size: 14px; }
 .form-error:empty { display: none; }
+.form-error a { color: inherit; }
+.hp { position: absolute !important; left: -9999px; width: 1px; height: 1px; opacity: 0; }
+.form { position: relative; }
+.submit:disabled { opacity: .6; cursor: progress; }
+.form-done { border-top: 1px solid var(--night-rule); padding-top: 24px; outline: none; }
+.form-done h3 { font-size: clamp(26px, 2.4vw, 34px); letter-spacing: -0.035em; margin-bottom: 10px; color: var(--night-ink); }
+.form-done p { font: 400 18px/1.5 var(--serif); color: var(--night-muted); margin-bottom: 20px; }
 .submit {
   all: unset; box-sizing: border-box; cursor: pointer; justify-self: start; display: inline-flex; align-items: center; gap: 10px;
   background: var(--night-ink); color: var(--night); padding: 15px 24px; border-radius: 999px; font-weight: 500; font-size: 16px; transition: background-color .2s;
