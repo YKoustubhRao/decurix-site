@@ -17,6 +17,7 @@
   const ctx = canvas.getContext("2d");
   const hero = $("#top"), caption = $("#heroCaption"), hint = $("#scrollHint");
   let W = 0, H = 0, dpr = 1, grain = null, heroVisible = true;
+  const band = { top: 0, bot: 0, cy: 0, amp: 100 };
   const N = 700;
   const mouse = { x: -9999, y: -9999, sx: -9999, sy: -9999 };
 
@@ -41,26 +42,34 @@
     canvas.width = W * dpr; canvas.height = H * dpr;
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     grain = makeGrain();
+    // the line lives in its own band: below the caption, above the headline, on any screen
+    const pin = canvas.parentElement.getBoundingClientRect();
+    const capB = caption.getBoundingClientRect().bottom - pin.top;
+    const textT = $(".hero-text").getBoundingClientRect().top - pin.top;
+    const gap = Math.max(20, H * 0.035);
+    band.top = capB + gap; band.bot = Math.max(band.top + 100, textT - gap);
+    band.cy = (band.top + band.bot) / 2; band.amp = (band.bot - band.top) / 2;
   }
   // smooth pseudo-noise from a few sines (deterministic, no library)
   const wob = (x, s) => Math.sin(x * 1.7 + s) * 0.5 + Math.sin(x * 3.1 + s * 1.9) * 0.3 + Math.sin(x * 5.3 + s * 0.7) * 0.2;
 
   function point(t, p, time) {
     const narrow = W < 700;
-    const cy = H * (narrow ? 0.41 : 0.44);
+    const cy = band.cy, amp = band.amp;
     const x0 = lerp(-0.06 * W, 1.06 * W, t);
 
     // tangled: loops of uneven size and spacing that bunch into knots, on a wandering baseline
     const loops = narrow ? 5 : Math.max(6, W / 190);
     const knot = 0.5 + 0.5 * Math.sin(t * 9.4 + 0.8) * Math.sin(t * 3.7 + 2.0);
-    const R = Math.min(H * (narrow ? 0.11 : 0.14), narrow ? 56 : 104) * (0.35 + 0.8 * knot + 0.15 * wob(t * 6, 3.1));
+    // loop size is capped by the band (worst case: 1.3 × 0.47 × 1.28 + 0.2 ≈ 0.98 of the half-band)
+    const R = Math.min(amp * 0.47, narrow ? 48 : 92) * (0.35 + 0.8 * knot + 0.15 * wob(t * 6, 3.1));
     const th = Math.PI * 2 * (loops * t + 0.85 * wob(t * 1.3, 0.6)) + 0.6 * Math.sin(time * 0.35 + t * 4) + time * 0.45;
-    const drift = H * 0.11 * wob(t * 1.1, 2.1 + time * 0.1);
+    const drift = amp * 0.2 * wob(t * 1.1, 2.1 + time * 0.1);
     const tx = x0 + R * 1.25 * Math.cos(th) + R * 0.32 * Math.cos(th * 2.6 + 1.1);
     const ty = cy + R * Math.sin(th) + R * 0.28 * Math.sin(th * 1.9 + 0.4) + drift;
 
     // engineered: a straight trace with two clean 45° steps
-    const h = H * (narrow ? 0.05 : 0.07);
+    const h = Math.min(amp * 0.32, H * 0.07);
     const ramp = (a, b) => clamp((t - a) / (b - a));
     const cx = x0;
     const cyy = cy - h * ramp(0.3, 0.3 + (h / W) * 1.0) + h * ramp(0.66, 0.66 + (h / W) * 1.0);
@@ -75,11 +84,13 @@
       const d = Math.sqrt(d2) || 1, f = (1 - d / rad) ** 2 * (34 - 24 * q);
       x += (dx / d) * f; y += (dy / d) * f;
     }
+    y = clamp(y, band.top, band.bot);
     return [x, y];
   }
 
   function draw(time) {
-    const p = reduce ? 0 : pinProgress(hero);
+    const raw = reduce ? 0 : pinProgress(hero);
+    const p = clamp((raw - 0.1) / 0.42); // untangling happens in 10–52% of the pinned scroll; the rest holds "After Decurix"
     mouse.sx = lerp(mouse.sx, mouse.x, 0.12); mouse.sy = lerp(mouse.sy, mouse.y, 0.12);
     ctx.clearRect(0, 0, W, H);
     const lw = clamp(W / 105, 8, 15);
@@ -120,13 +131,14 @@
       caption.classList.toggle("after", after);
       if (after) { caption.classList.remove("pop"); void caption.offsetWidth; caption.classList.add("pop"); }
     }
-    hint.style.opacity = p > 0.04 ? 0 : 1;
+    hint.style.opacity = raw > 0.03 ? 0 : 1;
   }
 
   let rafId = 0;
   const loop = (ms) => { draw(ms / 1000); rafId = heroVisible ? requestAnimationFrame(loop) : 0; };
   resize();
   addEventListener("resize", resize);
+  document.fonts?.ready.then(resize);
   if (reduce) { draw(0); addEventListener("resize", () => draw(0)); }
   else {
     new IntersectionObserver(([e]) => {
