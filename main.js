@@ -273,9 +273,15 @@
   onScroll();
 
   /* ================= Contact ================= */
+  // Submissions go to FormSubmit's AJAX endpoint, which emails them to our inbox.
+  // The very first submission triggers a one-time activation email to this address.
   const TO = "reachout@decurix.computer";
-  const form = $("#form"), err = $("#formError");
-  form.addEventListener("submit", (e) => {
+  const ENDPOINT = `https://formsubmit.co/ajax/${TO}`;
+  const form = $("#form"), err = $("#formError"), btn = $("#submitBtn"), done = $("#formDone");
+  const fail = (why) => {
+    err.innerHTML = `${why} Email us directly at <a href="mailto:${TO}">${TO}</a> and we'll pick it up from there.`;
+  };
+  form.addEventListener("submit", async (e) => {
     e.preventDefault();
     const missing = [];
     $$("[required]", form).forEach((f) => {
@@ -288,11 +294,38 @@
       err.textContent = `Add your ${list} so we can reply.`;
       return;
     }
-    err.textContent = "";
     const d = Object.fromEntries(new FormData(form));
-    const body = `${d.msg}\n\nProduct: ${d.url || "(not given)"}\n\n${d.name}\n${d.email}`;
-    location.href = `mailto:${TO}?subject=${encodeURIComponent("Call request: " + (d.url || d.name))}&body=${encodeURIComponent(body)}`;
+    if (d._honey) return; // a bot filled the hidden field
+    err.textContent = "";
+    btn.disabled = true; btn.querySelector("span").textContent = "Sending…";
+    try {
+      const res = await fetch(ENDPOINT, {
+        method: "POST",
+        headers: { "Content-Type": "application/json", Accept: "application/json" },
+        body: JSON.stringify({
+          name: d.name.trim(),
+          email: d.email.trim(),
+          product: d.url.trim() || "(not given)",
+          message: d.msg.trim(),
+          _subject: `New call request from ${d.name.trim()}${d.url.trim() ? " (" + d.url.trim() + ")" : ""}`,
+          _template: "table",
+          _captcha: "false",
+          _honey: "",
+        }),
+      });
+      const out = await res.json().catch(() => ({}));
+      if (!res.ok || String(out.success) !== "true") throw new Error(out.message || res.statusText);
+      form.hidden = true; done.hidden = false;
+      $("#formDoneText").textContent = `Thanks, ${d.name.trim().split(/\s+/)[0]}. We'll reply to ${d.email.trim()} within one working day.`;
+      done.focus();
+      form.reset();
+    } catch (ex) {
+      fail("That didn't go through.");
+    } finally {
+      btn.disabled = false; btn.querySelector("span").textContent = "Request a call";
+    }
   });
+  $("#sendAnother").addEventListener("click", () => { done.hidden = true; form.hidden = false; form.querySelector("input").focus(); });
   const copy = $("#copyMail");
   copy.addEventListener("click", async () => {
     try { await navigator.clipboard.writeText(copy.dataset.mail); copy.textContent = "Copied"; }

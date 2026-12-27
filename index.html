@@ -15,7 +15,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Geist:wght@300..700&family=Geist+Mono:wght@400;500&family=Newsreader:opsz,wght@6..72,400;6..72,500&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=14">
+  <link rel="stylesheet" href="styles.css?v=15">
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
@@ -286,9 +286,15 @@ worker("enrich", limiter(vendor.rps), async ({ rows }) =&gt; {
           <label>Work email<input name="email" type="email" autocomplete="email" required data-label="work email"></label>
           <label class="full">Product URL<input name="url" type="url" placeholder="https://"></label>
           <label class="full">What's going wrong?<textarea name="msg" rows="3" required data-label="what's going wrong" placeholder="e.g. Dashboard takes 12s for our biggest customer, and the OpenAI bill doubled last month."></textarea></label>
+          <input class="hp" type="text" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true">
           <p class="form-error full" id="formError" role="alert"></p>
-          <button class="submit full" type="submit">Request a call <svg><use href="#arrow"/></svg></button>
+          <button class="submit full" type="submit" id="submitBtn"><span>Request a call</span> <svg><use href="#arrow"/></svg></button>
         </form>
+        <div class="form-done" id="formDone" hidden tabindex="-1">
+          <h3>Request sent</h3>
+          <p id="formDoneText">We'll reply within one working day.</p>
+          <button class="copy" type="button" id="sendAnother">Send another message</button>
+        </div>
       </div>
     </section>
   </main>
@@ -299,6 +305,6 @@ worker("enrich", limiter(vendor.rps), async ({ rows }) =&gt; {
     <p>© <span id="year">2026</span> Decurix</p>
   </footer>
 
-  <script src="main.js?v=14" defer></script>
+  <script src="main.js?v=15" defer></script>
 </body>
 </html>
