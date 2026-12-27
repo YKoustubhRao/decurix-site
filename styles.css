@@ -111,17 +111,8 @@ section h2 { font-size: clamp(36px, 5vw, 76px); line-height: 1; letter-spacing: 
 .scroll-hint::after { content: ""; width: 1px; height: 14px; background: currentColor; animation: hint 1.6s ease-in-out infinite; transform-origin: top; }
 @keyframes hint { 0%, 100% { transform: scaleY(.3); } 50% { transform: scaleY(1); } }
 
-/* ============ Clients ============ */
-.clients {
-  display: flex; align-items: center; gap: 16px 56px; flex-wrap: wrap;
-  padding: 30px var(--pad); border-top: 1px solid var(--rule); border-bottom: 1px solid var(--rule);
-}
-.clients p { color: var(--muted); font-size: 15px; }
-.clients ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 12px 56px; }
-.clients li { font-size: clamp(22px, 2.2vw, 30px); letter-spacing: -0.035em; font-weight: 500; }
-
 /* ============ Statement ============ */
-.statement { padding: clamp(96px, 16vh, 180px) var(--pad); }
+.statement { padding: clamp(96px, 16vh, 180px) var(--pad); border-top: 1px solid var(--rule); }
 .statement-text {
   font-size: clamp(28px, 3.6vw, 54px); line-height: 1.12; letter-spacing: -0.035em; max-width: 22em;
 }
