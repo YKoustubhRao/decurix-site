@@ -275,8 +275,9 @@
   /* ================= Contact ================= */
   // Submissions go to FormSubmit's AJAX endpoint, which emails them to our inbox.
   // The very first submission triggers a one-time activation email to this address.
+  // FormSubmit alias for reachout@decurix.computer (keeps the raw address out of the endpoint)
   const TO = "reachout@decurix.computer";
-  const ENDPOINT = `https://formsubmit.co/ajax/${TO}`;
+  const ENDPOINT = "https://formsubmit.co/ajax/408229a4701cfcce927f67a295eee429";
   const form = $("#form"), err = $("#formError"), btn = $("#submitBtn"), done = $("#formDone");
   const fail = (why) => {
     err.innerHTML = `${why} Email us directly at <a href="mailto:${TO}">${TO}</a> and we'll pick it up from there.`;
