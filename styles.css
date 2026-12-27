@@ -386,7 +386,7 @@ a { color: inherit; }
   .steps li:nth-child(2)::after { display: none; }
   .people { grid-template-columns: 1fr; }
   .person { display: grid; grid-template-columns: 104px 1fr; column-gap: 24px; }
-  .person .stamp { grid-row: 1 / span 4; }
+  .person .stamp { grid-row: 1 / span 6; }
   .tiers { grid-template-columns: 1fr; }
 }
 @media (max-width: 640px) {

@@ -83,7 +83,7 @@
   const SERVICES = {
     scale:      { name: "Scale",         c: "--t1", why: "Slow pages and timeouts are usually a handful of queries and one missing queue." },
     production: { name: "Productionize", c: "--t2", why: "Scary deploys go away with CI, staging and one-click rollbacks." },
-    optimize:   { name: "Optimize",      c: "--t3", why: "Most cloud and LLM bills we audit have 30% or more of waste in them." },
+    optimize:   { name: "Optimize",      c: "--t3", why: "Cloud and LLM bills usually hide easy savings: idle capacity, oversized instances and repeated model calls." },
     modernize:  { name: "Modernize",     c: "--t4", why: "We upgrade in slices so the product keeps shipping during the move." },
     robust:     { name: "Robustify",     c: "--t5", why: "Alerts, retries and a security pass mean you hear about problems first." },
     mature:     { name: "Mature",        c: "--t6", why: "Tests around the money paths and clear boundaries make change safe again." },
