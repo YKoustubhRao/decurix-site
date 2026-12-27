@@ -47,7 +47,7 @@
 
   function point(t, p, time) {
     const narrow = W < 700;
-    const cy = H * (narrow ? 0.36 : 0.4);
+    const cy = H * (narrow ? 0.41 : 0.44);
     const x0 = lerp(-0.06 * W, 1.06 * W, t);
 
     // tangled: loops of uneven size and spacing that bunch into knots, on a wandering baseline
@@ -115,7 +115,11 @@
       });
     }
     ctx.globalAlpha = 1;
-    caption.classList.toggle("after", p > 0.62);
+    const after = p > 0.62;
+    if (after !== caption.classList.contains("after")) {
+      caption.classList.toggle("after", after);
+      if (after) { caption.classList.remove("pop"); void caption.offsetWidth; caption.classList.add("pop"); }
+    }
     hint.style.opacity = p > 0.04 ? 0 : 1;
   }
 
